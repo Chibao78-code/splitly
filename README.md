@@ -114,6 +114,7 @@ Required for basic local development:
 - `JWT_SECRET`
 - `FRONTEND_URL`
 - `EMAIL_PROVIDER`
+- `VNPAY_TMN_CODE` and `VNPAY_HASH_SECRET` (the server exits at startup without them; placeholders are fine until you test payments)
 
 Required for receipt upload to AWS S3:
 
@@ -145,6 +146,31 @@ npm run dev
 ```
 
 Frontend default URL: `http://localhost:5173`
+
+The frontend calls `/api/...` on its own origin. `npm run dev` proxies `/api` to `http://localhost:5000` (see `vite.config.ts`), so `VITE_API_URL` is only needed when the API runs on a different origin.
+
+## Run the Full Stack with Docker
+
+This builds the same images that are deployed to Kubernetes and serves the app from a single origin.
+
+1. Create `be/.env` from `be/.env.example` (step 3 above). Its values are passed to the API container; `MONGODB_URI`, `FRONTEND_URL` and `BACKEND_URL` are overridden in `docker-compose.yml`.
+2. Build and start everything:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+3. Open `http://localhost:8080`.
+
+| Path | Served by |
+| --- | --- |
+| `/api/*` | `api` container (Express, `be/Dockerfile`) |
+| everything else | `web` container (nginx serving the Vite build, root `Dockerfile`) |
+
+The `gateway` container (`docker/gateway/nginx.conf`) does this routing locally; in Kubernetes a Gateway API `HTTPRoute` does the same job. Receipt uploads from this stack need `http://localhost:8080` in the S3 bucket CORS `AllowedOrigins`.
+
+Stop with `docker compose down` (add `-v` to also delete the MongoDB volume).
 
 ## Example `.env`
 
@@ -257,8 +283,12 @@ When the backend is running:
 
 - Swagger UI: `http://localhost:5000`
 - OpenAPI JSON: `http://localhost:5000/docs.json`
-- Health check: `GET http://localhost:5000/health`
+- Liveness probe: `GET http://localhost:5000/livez` (process is up, no dependency checks)
+- Readiness probe: `GET http://localhost:5000/readyz` (503 while connecting to MongoDB or shutting down)
+- Health check: `GET http://localhost:5000/health` (includes a MongoDB ping; for monitoring, not for probes)
 - MongoDB test: `GET http://localhost:5000/api/test`
+
+Probe semantics and the shutdown sequence are described in `docs/adr/0002-health-endpoints-and-graceful-shutdown.md`.
 
 Core API groups:
 
