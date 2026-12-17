@@ -1,0 +1,6 @@
+# Cluster-wide scheduling settings shared by all apps. Apply before the apps
+# and the edge: Pods that name a missing PriorityClass are rejected.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - priorityclasses.yaml

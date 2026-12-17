@@ -1,0 +1,10 @@
+# Shared entry point for all apps: Gateway, HTTP->HTTPS redirect, TLS.
+# Apply after the Envoy Gateway and cert-manager charts (they provide the CRDs).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - envoyproxy.yaml
+  - gatewayclass.yaml
+  - gateway.yaml
+  - tls.yaml

@@ -1,0 +1,35 @@
+# Defaults for containers that forget to declare resources, and a ceiling for
+# the whole namespace. Sized for the worst case: an api rollout at the HPA
+# maximum (11 x 256Mi), web rollout (3 x 64Mi), 3 mongo members (3 x 768Mi)
+# and mongo-rs-init (256Mi) = 5.4Gi of memory and 2.1 CPU requested.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: defaults
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 50m
+        memory: 64Mi
+      default:
+        memory: 128Mi
+      max:
+        cpu: "1"
+        memory: 1Gi
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: splitly
+spec:
+  hard:
+    requests.cpu: "3"
+    requests.memory: 6Gi
+    limits.memory: 6Gi
+    pods: "25"
+    persistentvolumeclaims: "4"
+    requests.storage: 10Gi
+    # Traffic enters only through the shared Gateway.
+    services.nodeports: "0"
+    services.loadbalancers: "0"

@@ -1,0 +1,139 @@
+# Builds replica set rs0 with mongo-0, mongo-1 and mongo-2. Safe to re-run:
+# it only initiates the set when it does not exist and only adds missing
+# members. scripts/up.ps1 recreates this Job on every run.
+#
+# Order (StatefulSet OrderedReady): mongo-0 starts alone, the Job initiates
+# the set with it, mongo-0 becomes primary and Ready, then mongo-1 starts, the
+# Job adds it, it copies the data (initial sync) and becomes Ready, then the
+# same for mongo-2. MongoDB accepts one new voting member per reconfig, which
+# is why members are added one at a time.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mongo-rs-init
+spec:
+  backoffLimit: 10
+  activeDeadlineSeconds: 1800
+  # Removed after it finishes, so the next `kubectl apply` can recreate it.
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mongo-rs-init
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: mongo
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: init
+          image: mongo:7.0.50
+          command:
+            - mongosh
+            - --quiet
+            - --nodb
+            - --eval
+            - |
+              const domain = "mongo.splitly.svc.cluster.local:27017";
+              const hosts = [0, 1, 2].map((i) => `mongo-${i}.${domain}`);
+
+              function connect(host) {
+                return new Mongo(`mongodb://${host}/?directConnection=true&serverSelectionTimeoutMS=2000&connectTimeoutMS=2000`);
+              }
+
+              // Runs fn against one member's admin database; null while it is unreachable.
+              // The result is stored before `finally` closes the connection: a bare
+              // `return fn(...)` would let mongosh close it before the command runs.
+              function withAdmin(host, fn) {
+                let conn = null;
+                try {
+                  conn = connect(host);
+                  const result = fn(conn.getDB("admin"));
+                  return result;
+                } catch (e) {
+                  return null;
+                } finally {
+                  if (conn) { try { conn.close(); } catch (e) {} }
+                }
+              }
+
+              const hello = (host) => withAdmin(host, (admin) => admin.runCommand({ hello: 1 }));
+
+              // Plain loops: mongosh does not await shell calls made inside
+              // callbacks of built-in methods such as Array.prototype.find.
+              function findPrimary() {
+                for (const h of hosts) {
+                  const r = hello(h);
+                  if (r && r.isWritablePrimary) return h;
+                }
+                return null;
+              }
+
+              function waitFor(what, check, timeoutMs) {
+                const deadline = Date.now() + timeoutMs;
+                for (;;) {
+                  const result = check();
+                  if (result) return result;
+                  if (Date.now() > deadline) throw new Error(`timed out waiting for ${what}`);
+                  sleep(3000);
+                }
+              }
+
+              const first = waitFor(hosts[0], () => hello(hosts[0]), 600000);
+              if (!first.setName) {
+                const res = withAdmin(hosts[0], (admin) =>
+                  admin.runCommand({ replSetInitiate: { _id: "rs0", members: [{ _id: 0, host: hosts[0] }] } }));
+                print(`replSetInitiate with ${hosts[0]}: ${JSON.stringify(res)}`);
+              }
+              waitFor("a primary", findPrimary, 120000);
+
+              for (const host of hosts.slice(1)) {
+                waitFor(host, () => hello(host), 900000);
+                waitFor(`${host} in the config`, () => {
+                  const primary = findPrimary();
+                  if (!primary) return false;
+                  return withAdmin(primary, (admin) => {
+                    const config = admin.runCommand({ replSetGetConfig: 1 }).config;
+                    if (config.members.some((m) => m.host === host)) return true;
+                    config.version += 1;
+                    config.members.push({ _id: Math.max(...config.members.map((m) => m._id)) + 1, host });
+                    const res = admin.runCommand({ replSetReconfig: config });
+                    if (res.ok !== 1) { print(`reconfig not accepted yet: ${res.errmsg}`); return false; }
+                    print(`added ${host}`);
+                    return true;
+                  });
+                }, 300000);
+                waitFor(`${host} to finish its initial sync`, () => {
+                  const h = hello(host);
+                  return h && (h.secondary || h.isWritablePrimary);
+                }, 900000);
+              }
+              print(`replica set rs0 has ${hosts.length} members`);
+          env:
+            - name: HOME
+              value: /tmp
+          resources:
+            # mongosh is a Node.js program; 128Mi gets it OOMKilled.
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi

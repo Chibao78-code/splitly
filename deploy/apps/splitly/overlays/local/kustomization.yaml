@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: splitly
+resources:
+  - ../../base
+# Tags are the app repo commit; scripts/build-images.ps1 builds, loads and updates them.
+images:
+  - name: splitly-api
+    newTag: 332213f
+  - name: splitly-web
+    newTag: 332213f
+configMapGenerator:
+  - name: api-config
+    envs:
+      - config.env
+secretGenerator:
+  # secrets.env is gitignored; scripts/up.ps1 creates it from secrets.env.example.
+  - name: api-secrets
+    envs:
+      - secrets.env
