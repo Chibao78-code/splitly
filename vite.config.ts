@@ -11,6 +11,13 @@ export default defineConfig({
     },
   },
   assetsInclude: ["**/*.svg", "**/*.csv"],
+  server: {
+    // Same-origin API in development too: the browser calls /api on :5173 and
+    // Vite forwards it to the backend, like the gateway does in Docker/Kubernetes.
+    proxy: {
+      "/api": "http://localhost:5000",
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",

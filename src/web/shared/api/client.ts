@@ -4,8 +4,11 @@ import {
   setStoredBanNotice,
 } from "../../domains/auth/storage/auth.storage";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
+// Empty by default: the browser calls /api on its own origin, and the gateway
+// (Docker/Kubernetes) or the Vite dev proxy (`npm run dev`) forwards it to the
+// backend. Set VITE_API_URL only when the API runs on a different origin.
+export const API_BASE_URL =
+  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
 
 const AUTH_SESSION_ERROR_MESSAGES = new Set([
   "Authorization token is required.",

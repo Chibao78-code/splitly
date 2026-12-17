@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setStoredAuthSession, setStoredUser } from "../../domains/auth";
-import { downloadFile, getJson, patchJsonWithoutBody } from "./client";
+import { API_BASE_URL, downloadFile, getJson, patchJsonWithoutBody } from "./client";
 
 const mockFetch = vi.fn();
 
@@ -155,9 +155,7 @@ describe("shared api client", () => {
     ];
     const headers = new Headers(requestOptions.headers);
 
-    expect(url).toBe(
-      "http://localhost:5000/api/settlements/settlement-1/sent",
-    );
+    expect(url).toBe(`${API_BASE_URL}/api/settlements/settlement-1/sent`);
     expect(requestOptions.method).toBe("PATCH");
     expect(requestOptions.body).toBeUndefined();
     expect(headers.get("Content-Type")).toBeNull();

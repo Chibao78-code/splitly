@@ -1,4 +1,5 @@
 import {
+  API_BASE_URL,
   deleteJson,
   downloadFile,
   getJson,
@@ -58,9 +59,6 @@ export function deleteAdminUser(userId: string) {
 export function downloadAdminUsersExport() {
   return downloadFile("/api/admin/users/export");
 }
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
 
 export async function fetchAdminUsersExportText() {
   const token = getStoredToken();
