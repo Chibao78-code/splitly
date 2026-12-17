@@ -21,5 +21,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",
+    // Frontend tests only: be/test runs on Node's test runner (npm --prefix be test).
+    include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
 });
