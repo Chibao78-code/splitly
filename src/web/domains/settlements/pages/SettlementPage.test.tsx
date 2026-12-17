@@ -123,6 +123,8 @@ describe("SettlementPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockConfirm.mockResolvedValue(true);
+    // The page lists a settlement under "pending" only while its expense is
+    // still pending, so every expense needs a settlementStatus.
     mockGetExpenses.mockResolvedValue({
       ok: true,
       message: "Expenses fetched.",
@@ -132,12 +134,14 @@ describe("SettlementPage", () => {
           groupId: "group-1",
           title: "Team lunch",
           expenseDate: "2026-07-20T10:00:00.000Z",
+          settlementStatus: "pending",
         },
         {
           id: "expense-2",
           groupId: "group-1",
           title: "Taxi",
           expenseDate: "2026-07-21T10:00:00.000Z",
+          settlementStatus: "pending",
         },
       ],
     });
@@ -185,7 +189,7 @@ describe("SettlementPage", () => {
     );
   });
 
-  it("loads pending settlements separately for debtor and creditor roles", async () => {
+  it("loads debtor and creditor settlements and lets only the debtor mark a payment as sent", async () => {
     renderPage();
 
     expect(await screen.findByText("Team lunch")).toBeInTheDocument();
@@ -197,11 +201,11 @@ describe("SettlementPage", () => {
       role: "debtor",
       status: "pending",
     });
+    // Creditors keep seeing settlements marked as sent until they settle the expense.
     expect(mockGetMySettlements).toHaveBeenCalledWith({
       page: 1,
       limit: 10,
       role: "creditor",
-      status: "pending",
     });
 
     const debtorSection = screen.getByRole("region", { name: "youOweLabel" });
@@ -209,18 +213,23 @@ describe("SettlementPage", () => {
       name: "youAreOwedLabel",
     });
 
-    expect(within(debtorSection).queryByRole("button", { name: "markAsPaid" })).toBeNull();
-    expect(within(creditorSection).getByRole("button", { name: "markAsPaid" })).toBeInTheDocument();
+    expect(within(debtorSection).getByRole("button", { name: "markAsSent" })).toBeInTheDocument();
+    expect(within(creditorSection).queryByRole("button", { name: "markAsSent" })).toBeNull();
   });
 
-  it("marks a creditor settlement as paid and refreshes settlement data", async () => {
+  it("marks a debtor settlement as sent and refreshes settlement data", async () => {
     let wasMarkedAsSent = false;
+    const sentDebtorSettlement = {
+      ...debtorSettlement,
+      status: "sent" as const,
+      sentAt: "2026-07-22T10:00:00.000Z",
+    };
     mockMarkSettlementAsSent.mockImplementation(async () => {
       wasMarkedAsSent = true;
       return {
         ok: true,
         message: "Settlement marked as sent successfully.",
-        settlement: { ...creditorSettlement, status: "sent" as const },
+        settlement: sentDebtorSettlement,
       };
     });
     mockGetMySettlements.mockImplementation(
@@ -231,25 +240,26 @@ describe("SettlementPage", () => {
         status?: "pending" | "sent";
       }) => {
         if (params.status === "sent") {
-          return createResponse(
-            wasMarkedAsSent ? [{ ...creditorSettlement, status: "sent" }] : [],
-          );
+          return createResponse(wasMarkedAsSent ? [sentDebtorSettlement] : []);
         }
         if (params.role === "creditor") {
-          return createResponse(wasMarkedAsSent ? [] : [creditorSettlement]);
+          return createResponse([creditorSettlement]);
         }
-        return createResponse([debtorSettlement]);
+        if (params.status === "pending") {
+          return createResponse(wasMarkedAsSent ? [] : [debtorSettlement]);
+        }
+        // Summary query: every status, for the debtor role.
+        return createResponse([wasMarkedAsSent ? sentDebtorSettlement : debtorSettlement]);
       },
     );
 
     renderPage();
 
-    fireEvent.click(
-      await screen.findByRole("button", { name: "markAsPaid" }),
-    );
+    const debtorSection = await screen.findByRole("region", { name: "youOweLabel" });
+    fireEvent.click(within(debtorSection).getByRole("button", { name: "markAsSent" }));
 
     await waitFor(() => {
-      expect(mockMarkSettlementAsSent).toHaveBeenCalledWith("settlement-creditor");
+      expect(mockMarkSettlementAsSent).toHaveBeenCalledWith("settlement-debtor");
     });
     expect(mockConfirm).toHaveBeenCalled();
     await waitFor(() => {
@@ -258,9 +268,11 @@ describe("SettlementPage", () => {
         message: "Settlement marked as sent successfully.",
       });
     });
+    // The settlement stays listed, waiting for the creditor, and cannot be marked twice.
     await waitFor(() => {
-      expect(screen.queryByRole("button", { name: "markAsPaid" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "markAsSent" })).toBeNull();
     });
+    expect(screen.getByText("Đang chờ xử lý")).toBeInTheDocument();
   });
 
   it("requests the next debtor page from the backend", async () => {
@@ -300,10 +312,27 @@ describe("SettlementPage", () => {
         status: "pending",
       });
     });
-    expect(await screen.findByText("settlementsTitle #page-2")).toBeInTheDocument();
+    // The pager follows the page the backend returned (page 2 of 2).
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
+    });
   });
 
   it("shows an existing dispute as viewable instead of offering a duplicate submission", async () => {
+    // A settled expense moves its sent settlements to the timeline.
+    mockGetExpenses.mockResolvedValue({
+      ok: true,
+      message: "Expenses fetched.",
+      expenses: [
+        {
+          id: "expense-1",
+          groupId: "group-1",
+          title: "Team lunch",
+          expenseDate: "2026-07-20T10:00:00.000Z",
+          settlementStatus: "settled",
+        },
+      ],
+    });
     const sentSettlement = createSettlement({
       id: "settlement-already-disputed",
       status: "sent",
