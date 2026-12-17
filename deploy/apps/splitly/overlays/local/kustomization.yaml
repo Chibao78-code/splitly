@@ -3,7 +3,8 @@ kind: Kustomization
 namespace: splitly
 resources:
   - ../../base
-# Tags are the app repo commit; scripts/build-images.ps1 builds, loads and updates them.
+# Tags are the last commit that changed the app (files outside deploy/);
+# scripts/build-images.ps1 builds, loads and updates them.
 images:
   - name: splitly-api
     newTag: 332213f

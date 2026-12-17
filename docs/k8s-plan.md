@@ -1,9 +1,9 @@
 # Plan: Splitly on Kubernetes (Project 3)
 
-- Status: Sprint 1 done on 2026-12-17 (`scripts/smoke-test.ps1` passes 7/7); Sprint 2 next
+- Status: Sprint 1 done on 2026-12-17 (`deploy/scripts/smoke-test.ps1` passes 7/7). Sprint 2 manifests and scripts are written but not yet run on a cluster.
 - Owner: Dinh Chi Bao
 - Updated: 2026-12-17
-- Backlog with acceptance criteria: `splitly/docs/backlog.md`
+- Backlog with acceptance criteria: [backlog.md](backlog.md)
 
 ## Goal
 
@@ -13,7 +13,7 @@ with measurements instead of screenshots of `kubectl get pods`.
 
 ## Definition of done
 
-- `scripts/up.ps1` builds the cluster and the app from scratch, and the app
+- `deploy/scripts/up.ps1` builds the cluster and the app from scratch, and the app
   answers on `https://splitly.localhost`.
 - 0 failed requests in k6 (50 RPS) during a rolling update and a node drain.
 - The HPA scales the API from 3 to N Pods under load and back, with a graph.
@@ -49,13 +49,13 @@ Nodes: 1 control plane + 3 workers labelled zone-a, zone-b, zone-c
 | MongoDB | Replica set `rs0`: 1 Pod in Sprint 1, 3 Pods across zones in Sprint 2. MongoDB Atlas on AWS. | Expenses use multi-document transactions, which need a replica set. Three members survive the loss of a node or zone. |
 | Local access | kind maps `127.0.0.1:80/443` to fixed NodePorts of the Envoy Service; host name `splitly.localhost`. | No admin rights and no hosts-file edit: browsers resolve `*.localhost` to loopback. Only this machine can connect. |
 | TLS | cert-manager local CA and an explicit `Certificate`. | Works offline; no cert-manager Gateway API integration needed. |
-| Repositories | App code in `splitly`, platform code in `splitly-platform`. | Separate change history and access; ready for GitOps in Sprint 3. |
-| Keep-alive | Envoy upstream idle timeout 60s, below the API's 65s keep-alive. | Envoy never reuses a connection that Node is closing (see `splitly/docs/adr/0002`). |
+| Repositories | One repository: app code at the root, Kubernetes platform in `deploy/`. Until 2026-12-17 the platform was a separate `splitly-platform` repo; its history was kept. | The owner wants one repository to push and review. Argo CD (Sprint 3) can watch `deploy/`; CI must not rebuild images for commits that only change `deploy/`. |
+| Keep-alive | Envoy upstream idle timeout 60s, below the API's 65s keep-alive. | Envoy never reuses a connection that Node is closing (see [ADR-0002](adr/0002-health-endpoints-and-graceful-shutdown.md)). |
 
 ## Security baseline
 
-- Before any public deployment: the public signup endpoint must stop
-  accepting `role: admin` (found on 2026-12-17, fix tracked separately).
+- Public signup ignores a `role` field, so it can no longer create admins
+  (found on 2026-12-17, fixed in 4b4f472, tested in `be/test/auth.register.test.ts`).
 - App namespace enforces Pod Security `restricted`: non-root, read-only root
   filesystem, no Linux capabilities, `RuntimeDefault` seccomp, no service
   account tokens.
@@ -74,6 +74,6 @@ Nodes: 1 control plane + 3 workers labelled zone-a, zone-b, zone-c
 
 | Sprint | Scope | Done when |
 | --- | --- | --- |
-| 1 | kind cluster, metrics-server, Envoy Gateway, cert-manager; api, web, mongo with config, secrets, probes, resources, guardrails; Gateway and TLS | Login, create a group and create an expense through `https://splitly.localhost` (`scripts/smoke-test.ps1`) |
+| 1 | kind cluster, metrics-server, Envoy Gateway, cert-manager; api, web, mongo with config, secrets, probes, resources, guardrails; Gateway and TLS | Login, create a group and create an expense through `https://splitly.localhost` (`deploy/scripts/smoke-test.ps1`) |
 | 2 | HPA, PDB, spread, PriorityClass, mongo with 3 members, NetworkPolicy; k6 and failure scenarios | Scenario report with numbers and postmortems |
 | 3-5 | CI/CD and Argo CD, monitoring, EKS within USD 200 | See the backlog |

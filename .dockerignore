@@ -5,6 +5,7 @@ node_modules
 dist
 be
 docs
+deploy
 .github
 # Local .env files must not leak into the image: Vite would bake VITE_* values
 # from a developer's machine into the bundle.

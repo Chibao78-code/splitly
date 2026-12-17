@@ -1,7 +1,8 @@
 # Creates the local cluster, installs the platform add-ons and deploys Splitly.
 # Safe to run again: every step skips or updates what already exists.
-#   powershell -ExecutionPolicy Bypass -File .\scripts\up.ps1 [-AppRepo ..\splitly]
-param([string]$AppRepo = (Join-Path $PSScriptRoot '..\..\splitly'))
+# Run from the deploy folder; the app is the repository root, one level up:
+#   powershell -ExecutionPolicy Bypass -File .\scripts\up.ps1
+param([string]$AppRepo = (Join-Path $PSScriptRoot '..\..'))
 
 . "$PSScriptRoot\common.ps1"
 . "$RepoRoot\platform\versions.ps1"

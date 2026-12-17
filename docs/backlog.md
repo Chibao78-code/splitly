@@ -14,7 +14,7 @@ How we work:
 
 | ID | Item | Status |
 | --- | --- | --- |
-| S0-0 | Fix the 4 failing tests in `SettlementPage.test.tsx` (already failing on `main` at 49d0d90) | To do (team) |
+| S0-0 | Fix the 4 failing tests in `SettlementPage.test.tsx` (already failing on `main` at 49d0d90) | Done (d620425) |
 | S0-1 | API image: multi-stage build, non-root, exec-form CMD (`be/Dockerfile`) | Done |
 | S0-2 | Web image: Vite build on nginx-unprivileged, SPA fallback, cache headers (`Dockerfile`) | Done |
 | S0-3 | Same-origin API calls, no build-time API URL ([ADR-0001](adr/0001-same-origin-api.md)) | Done |
@@ -66,8 +66,8 @@ baked in at build time.
 
 ## Sprint 1: Kubernetes on kind
 
-Platform code lives in a separate repo (`splitly-platform`): cluster config,
-add-ons, Kustomize manifests.
+Platform code lives in `deploy/`: cluster config, add-ons, Kustomize
+manifests. It was a separate `splitly-platform` repo until 2026-12-17.
 
 - **S1-1 Workstation setup.** WSL2, Docker Desktop, kubectl, kind, Helm, k6.
   Done when `docker compose up --build` in this repo serves `http://localhost:8080`.

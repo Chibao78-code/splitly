@@ -174,6 +174,13 @@ The `gateway` container (`docker/gateway/nginx.conf`) does this routing locally;
 
 Stop with `docker compose down` (add `-v` to also delete the MongoDB volume).
 
+## Run on Kubernetes
+
+`deploy/` holds the local Kubernetes setup: a kind cluster with three zones,
+Envoy Gateway, cert-manager, the HPA, PodDisruptionBudgets, NetworkPolicies and
+k6 load tests. See [deploy/README.md](deploy/README.md) and the plan in
+[docs/k8s-plan.md](docs/k8s-plan.md).
+
 ## Example `.env`
 
 ```env
@@ -411,7 +418,7 @@ Docker compose stack:
 docker compose exec mongo mongosh --quiet Splitly --eval "db.users.updateOne({ email: 'admin@example.com' }, { `$set: { role: 'admin', updatedAt: new Date() } })"
 ```
 
-Kubernetes (`splitly-platform`, 3-member replica set; the URI finds the primary):
+Kubernetes (`deploy/`, 3-member replica set; the URI finds the primary):
 
 ```powershell
 kubectl -n splitly exec mongo-0 -c mongo -- mongosh --quiet "mongodb://mongo-0.mongo:27017,mongo-1.mongo:27017,mongo-2.mongo:27017/Splitly?replicaSet=rs0" --eval "db.users.updateOne({ email: 'admin@example.com' }, { `$set: { role: 'admin', updatedAt: new Date() } })"

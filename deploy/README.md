@@ -1,11 +1,11 @@
-# splitly-platform
+# Splitly on Kubernetes (`deploy/`)
 
-Kubernetes platform and deployment for [Splitly](https://github.com/Chibao78-code/splitly):
-a local kind cluster that runs the app the way production should, with
+Kubernetes platform and deployment for Splitly, in the same repository as the
+app: a local kind cluster that runs the app the way production should, with
 measurements to prove it.
 
-- Plan, definition of done and decisions: [docs/k8s-plan.md](docs/k8s-plan.md)
-- Backlog with acceptance criteria: `docs/backlog.md` in the app repo
+- Plan, definition of done and decisions: [../docs/k8s-plan.md](../docs/k8s-plan.md)
+- Backlog with acceptance criteria: [../docs/backlog.md](../docs/backlog.md)
 
 ## Prerequisites (Windows)
 
@@ -15,14 +15,17 @@ measurements to prove it.
 | kubectl | ships with Docker Desktop |
 | kind 0.33 | `winget install -e --id Kubernetes.kind` |
 | Helm 4 | `winget install -e --id Helm.Helm` |
-| The app repo | cloned next to this repo as `..\splitly` |
 
 Windows blocks PowerShell scripts by default, so the commands below pass
 `-ExecutionPolicy Bypass` for that one run.
 
 ## Quick start
 
+Run the commands from the `deploy` folder. The images are built from the
+repository root, one level up.
+
 ```powershell
+cd deploy
 # Cluster, add-ons and app. About 5-10 minutes the first time.
 powershell -ExecutionPolicy Bypass -File .\scripts\up.ps1
 # End-to-end check: redirect, web, API, signup, login, group, expense.
@@ -37,9 +40,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\export-ca.ps1
 Import-Certificate -FilePath .\splitly-local-ca.crt -CertStoreLocation Cert:\CurrentUser\Root
 ```
 
-Deploy a new app version: commit in the app repo, run
+Deploy a new app version: commit the app change, run
 `scripts\build-images.ps1`, then `kubectl apply -k apps/splitly/overlays/local`,
-and commit the changed image tag in this repo.
+and commit the changed image tag. The tag is the last commit that changed files
+outside `deploy/`, so commits that only touch `deploy/` keep the same tag.
 
 Tear down with `scripts\down.ps1`. It deletes the cluster and the MongoDB data.
 
@@ -49,11 +53,13 @@ Tear down with `scripts\down.ps1`. It deletes the cluster and the MongoDB data.
 cluster/kind-config.yaml       1 control plane + 3 workers (zone-a/b/c), localhost:80/443 mapping
 platform/versions.ps1          pinned Helm chart versions
 platform/metrics-server/       metrics for kubectl top and the HPA
+platform/scheduling/           PriorityClasses, applied before the edge and the apps
 platform/edge/                 EnvoyProxy, GatewayClass, Gateway, HTTP->HTTPS redirect, local CA, certificate
-apps/splitly/base/             namespace guardrails, mongo, api, web, routes
+apps/splitly/base/             namespace guardrails, network policies, mongo, api, web, HPA and PDBs, routes
 apps/splitly/overlays/local/   image tags, config.env, secrets.env (gitignored)
-scripts/                       up, down, build-images, smoke-test, export-ca
-docs/k8s-plan.md               goal, definition of done, decisions, sprints
+scripts/                       up, down, build-images, smoke-test, export-ca, scenario, check-network-policies
+loadtest/                      k6 load test and runner; results in loadtest/results/
+../docs/k8s-plan.md            goal, definition of done, decisions, sprints
 ```
 
 ## Pinned versions
