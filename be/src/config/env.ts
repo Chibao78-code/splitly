@@ -30,6 +30,15 @@ function requireEnv(name: string) {
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: Number(process.env.PORT) || 5000,
+  // Must be longer than the idle timeout of the proxy/load balancer in front
+  // of the API (AWS ALB: 60s), otherwise reused sockets can fail with 502.
+  httpKeepAliveTimeoutMs: Number(process.env.HTTP_KEEP_ALIVE_TIMEOUT_MS) || 65000,
+  // Optional pause between "stop being ready" and "stop accepting requests".
+  // Keep 0 on Kubernetes, where a preStop sleep does this job.
+  shutdownDelayMs: Number(process.env.SHUTDOWN_DELAY_MS) || 0,
+  // Upper bound for in-flight requests to finish after SIGTERM. Keep it below
+  // the platform grace period (Kubernetes default 30s) minus any preStop sleep.
+  shutdownTimeoutMs: Number(process.env.SHUTDOWN_TIMEOUT_MS) || 25000,
   backendUrl:
     process.env.BACKEND_URL?.replace(/\/$/, "") || "http://localhost:5000",
   mongoUri: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017",

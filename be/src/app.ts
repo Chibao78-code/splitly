@@ -2,12 +2,14 @@ import cors from "cors";
 import express from "express";
 import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./config/swagger.js";
+import { closeConnectionWhenDraining } from "./middleware/connection-draining.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import apiRouter from "./routes/index.js";
 
 export function createApp() {
   const app = express();
 
+  app.use(closeConnectionWhenDraining);
   app.use(cors());
   app.use(express.json());
 

@@ -30,6 +30,31 @@ const swaggerSpec = swaggerJSDoc({
 });
 
 swaggerSpec.paths = {
+  "/livez": {
+    get: {
+      summary: "Liveness probe: the process can serve requests",
+      tags: ["System"],
+      responses: {
+        200: {
+          description: "Process is alive",
+        },
+      },
+    },
+  },
+  "/readyz": {
+    get: {
+      summary: "Readiness probe: the instance can receive traffic",
+      tags: ["System"],
+      responses: {
+        200: {
+          description: "Startup finished and the server is not shutting down",
+        },
+        503: {
+          description: "Still connecting to MongoDB, or draining for shutdown",
+        },
+      },
+    },
+  },
   "/health": {
     get: {
       summary: "Check backend and MongoDB status",
