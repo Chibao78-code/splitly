@@ -1,0 +1,43 @@
+# https://splitly.localhost: /api -> api, everything else -> web.
+# Same split as the nginx gateway in the app repo's docker compose stack.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: splitly
+spec:
+  parentRefs:
+    - name: public
+      namespace: gateway-system
+      sectionName: https
+  hostnames:
+    - splitly.localhost
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+      backendRefs:
+        - name: api
+          port: 5000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: web
+          port: 8080
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: splitly
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: splitly
+  timeout:
+    http:
+      # Below the API's keep-alive timeout (65s), so Envoy never reuses a
+      # connection that Node is closing. Envoy's default is 1 hour.
+      connectionIdleTimeout: 60s

@@ -1,0 +1,8 @@
+# Holds the shared Gateway and its certificate. No Pods run here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gateway-system
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest

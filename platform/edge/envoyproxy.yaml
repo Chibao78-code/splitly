@@ -1,0 +1,30 @@
+# How Envoy Gateway runs the proxy for Gateways of class "eg" on kind:
+# 2 replicas behind a NodePort Service whose ports are fixed, because
+# cluster/kind-config.yaml maps localhost:80/443 to 30080/30443.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: kind-nodeport
+  namespace: envoy-gateway-system
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyDeployment:
+        replicas: 2
+      envoyService:
+        type: NodePort
+        # Traffic enters on the control-plane node, where no proxy Pod runs.
+        # "Local" (the default) would drop it there.
+        externalTrafficPolicy: Cluster
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              ports:
+                - port: 80
+                  protocol: TCP
+                  nodePort: 30080
+                - port: 443
+                  protocol: TCP
+                  nodePort: 30443

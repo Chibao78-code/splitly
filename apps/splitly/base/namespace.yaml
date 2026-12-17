@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: splitly
+  labels:
+    # Lets HTTPRoutes here attach to the shared Gateway (platform/edge/gateway.yaml).
+    shared-gateway-access: "true"
+    # Every Pod must meet the "restricted" Pod Security Standard.
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted

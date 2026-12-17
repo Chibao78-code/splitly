@@ -1,0 +1,33 @@
+# Defaults for containers that forget to declare resources, and a ceiling for
+# the whole namespace. Sized for HPA max 10 api Pods + 2 web + mongo.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: defaults
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 50m
+        memory: 64Mi
+      default:
+        memory: 128Mi
+      max:
+        cpu: "1"
+        memory: 1Gi
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: splitly
+spec:
+  hard:
+    requests.cpu: "3"
+    requests.memory: 4Gi
+    limits.memory: 4Gi
+    pods: "25"
+    persistentvolumeclaims: "4"
+    requests.storage: 10Gi
+    # Traffic enters only through the shared Gateway.
+    services.nodeports: "0"
+    services.loadbalancers: "0"
