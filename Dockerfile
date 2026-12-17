@@ -18,6 +18,10 @@ RUN npm run build
 
 # ---- runtime: static files served by nginx as uid 101 on port 8080 ----
 FROM nginxinc/nginx-unprivileged:1.30-alpine
+# "worker_processes auto" starts one worker per host CPU (20 on a dev laptop),
+# far more than a Pod with a 50m CPU request can use. Two workers are plenty
+# for static files; add Pods instead of workers to scale.
+RUN sed -i 's/^worker_processes .*/worker_processes 2;/' /etc/nginx/nginx.conf
 COPY docker/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
