@@ -125,14 +125,9 @@ swaggerSpec.paths = {
                   type: "string",
                   example: "USD",
                 },
-                role: {
-                  type: "string",
-                  enum: ["admin", "user"],
-                  example: "user",
-                },
               },
               description:
-                'Set `role` to `admin` or `user` when creating the account.',
+                "Creates a regular user. Any `role` field is ignored; an existing admin promotes users with `PATCH /api/admin/users/{userId}`.",
             },
           },
         },

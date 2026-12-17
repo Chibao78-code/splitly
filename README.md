@@ -331,6 +331,7 @@ Backend:
 npm --prefix be run dev
 npm --prefix be run build
 npm --prefix be run start
+npm --prefix be test
 ```
 
 ## Automated Tests
@@ -350,6 +351,16 @@ Run them with:
 npm test
 ```
 
+Backend integration tests (`be/test/`, Node's built-in test runner) start the
+Express app against a real MongoDB replica set. They create a throwaway
+database and drop it at the end. They currently cover signup: a `role` field
+in the request never creates an admin.
+
+```powershell
+npm run db:up          # MongoDB from docker compose on 127.0.0.1:27017
+npm --prefix be test   # or set TEST_MONGODB_URI to use another replica set
+```
+
 Manual checks recommended for a fresh dev environment:
 
 - register and log in with a normal user
@@ -365,6 +376,7 @@ Manual checks recommended for a fresh dev environment:
 npm test
 npm run build
 npm --prefix be run build
+npm --prefix be test
 ```
 
 If auth or email behavior changed, also manually verify:
@@ -379,8 +391,32 @@ If auth or email behavior changed, also manually verify:
 ## Security Notes
 
 - Do not commit `be/.env`, real MongoDB URIs, JWT secrets, Gmail app passwords, or Resend keys
+- Public signup (`POST /api/auth/register`) always creates a regular user and ignores any `role` field. See "Create the first admin" below
 - Password reset OTPs and reset tokens are stored hashed in MongoDB
 - Frontend clears the local auth session when the backend reports a missing or expired token
 - Group ownership is treated as a domain permission, not a global system role
 - Frontend `npm audit` findings were addressed by patching `react-router` and `vite`
 - Backend `npm audit` findings were addressed by pinning the patched `esbuild` release through `overrides`
+
+## Create the First Admin
+
+Signup cannot create admins. Register a normal account first, then promote it
+directly in MongoDB (this needs database access, which is the point). Replace
+the email with the account you registered, and `Splitly` with your
+`MONGODB_DB` if you changed it.
+
+Docker compose stack:
+
+```powershell
+docker compose exec mongo mongosh --quiet Splitly --eval "db.users.updateOne({ email: 'admin@example.com' }, { `$set: { role: 'admin', updatedAt: new Date() } })"
+```
+
+Kubernetes (`splitly-platform`, 3-member replica set; the URI finds the primary):
+
+```powershell
+kubectl -n splitly exec mongo-0 -c mongo -- mongosh --quiet "mongodb://mongo-0.mongo:27017,mongo-1.mongo:27017,mongo-2.mongo:27017/Splitly?replicaSet=rs0" --eval "db.users.updateOne({ email: 'admin@example.com' }, { `$set: { role: 'admin', updatedAt: new Date() } })"
+```
+
+Log in again afterwards: the role is part of the JWT. Further admins are
+promoted by an existing admin on the Admin > Users page
+(`PATCH /api/admin/users/:userId` with `{ "role": "admin" }`).
