@@ -41,7 +41,8 @@ export const env = {
   shutdownTimeoutMs: Number(process.env.SHUTDOWN_TIMEOUT_MS) || 25000,
   backendUrl:
     process.env.BACKEND_URL?.replace(/\/$/, "") || "http://localhost:5000",
-  mongoUri: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017",
+  mongoUri:
+    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/?directConnection=true",
   mongoDb: process.env.MONGODB_DB || "project_fcaj",
   jwtSecret: requireEnv("JWT_SECRET"),
   googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || "",

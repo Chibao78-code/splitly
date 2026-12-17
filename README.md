@@ -131,6 +131,8 @@ Required for receipt upload to AWS S3:
 npm run db:up
 ```
 
+Expenses use multi-document transactions, which only work on a replica set. The `mongo` service therefore runs as a single-node replica set (`rs0`), and the backend connects from the host with `mongodb://127.0.0.1:27017/?directConnection=true`. A plain standalone `mongod` fails with "This MongoDB deployment does not support retryable writes".
+
 6. Start the backend:
 
 ```powershell
@@ -176,7 +178,7 @@ Stop with `docker compose down` (add `-v` to also delete the MongoDB volume).
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_URI=mongodb://127.0.0.1:27017/?directConnection=true
 MONGODB_DB=Splitly
 JWT_SECRET=replace_with_a_long_random_secret
 FRONTEND_URL=http://localhost:5173
