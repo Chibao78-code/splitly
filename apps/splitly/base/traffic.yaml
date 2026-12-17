@@ -1,9 +1,11 @@
 # https://splitly.localhost: /api -> api, everything else -> web.
 # Same split as the nginx gateway in the app repo's docker compose stack.
+# One HTTPRoute per backend, so each gets its own traffic policy. Across
+# routes the longest matching path prefix wins, so /api/* never reaches web.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: splitly
+  name: api
 spec:
   parentRefs:
     - name: public
@@ -19,6 +21,19 @@ spec:
       backendRefs:
         - name: api
           port: 5000
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web
+spec:
+  parentRefs:
+    - name: public
+      namespace: gateway-system
+      sectionName: https
+  hostnames:
+    - splitly.localhost
+  rules:
     - matches:
         - path:
             type: PathPrefix
@@ -30,14 +45,28 @@ spec:
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
-  name: splitly
+  name: api
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      name: splitly
+      name: api
   timeout:
     http:
       # Below the API's keep-alive timeout (65s), so Envoy never reuses a
       # connection that Node is closing. Envoy's default is 1 hour.
+      connectionIdleTimeout: 60s
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: web
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: web
+  timeout:
+    http:
+      # Below nginx's keepalive_timeout (75s).
       connectionIdleTimeout: 60s

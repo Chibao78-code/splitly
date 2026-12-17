@@ -1,0 +1,27 @@
+# Who keeps running when the cluster is short of capacity. The scheduler
+# preempts (evicts) lower-priority Pods to place higher-priority ones.
+# Pods without a class get priority 0 and are preempted first: ad-hoc Pods,
+# load generators, batch jobs. Kubernetes' own system-* classes stay above all of these.
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: platform-edge
+value: 100000
+globalDefault: false
+description: Shared entry point (Envoy proxy). Every app depends on it.
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: app-data
+value: 60000
+globalDefault: false
+description: Stateful app Pods (databases). Their volumes pin them to one node.
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: app-service
+value: 50000
+globalDefault: false
+description: User-facing stateless app Pods (api, web).

@@ -23,15 +23,17 @@ try {
   $ErrorActionPreference = $previous
 }
 
-# Remove the test data, whatever the result.
+# Remove the test data, whatever the result. The replica set URI finds the
+# primary, wherever it runs; mongo-0 may be a secondary.
 $cleanup = "const g = db.groups.find({ name: 'Smoke $stamp' }).toArray().map(x => x._id); " +
   "const e = db.expenses.deleteMany({ groupId: { `$in: g.map(String).concat(g) } }).deletedCount; " +
   "const n = db.groups.deleteMany({ _id: { `$in: g } }).deletedCount; " +
   "const u = db.users.deleteMany({ email: 'smoke-$stamp@example.com' }).deletedCount; " +
   "print('users=' + u + ' groups=' + n + ' expenses=' + e)"
+$mongoUri = 'mongodb://mongo-0.mongo:27017,mongo-1.mongo:27017,mongo-2.mongo:27017/Splitly?replicaSet=rs0'
 # '--' is quoted on purpose: unquoted, PowerShell treats it as its own
 # end-of-parameters marker and never passes it on to kubectl.
-$removed = Get-NativeOutput kubectl --context $KubeContext -n splitly exec mongo-0 -c mongo '--' mongosh --quiet Splitly --eval $cleanup
+$removed = Get-NativeOutput kubectl --context $KubeContext -n splitly exec mongo-0 -c mongo '--' mongosh --quiet $mongoUri --eval $cleanup
 Write-Host "cleanup removed: $removed"
 
 if ($failed) { exit 1 }

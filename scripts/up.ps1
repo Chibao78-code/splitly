@@ -20,6 +20,10 @@ try {
   Write-Step 'metrics-server'
   Invoke-Native kubectl --context $KubeContext apply -k platform/metrics-server
 
+  Write-Step 'PriorityClasses'
+  # Before the edge and the apps: Pods that name a missing PriorityClass are rejected.
+  Invoke-Native kubectl --context $KubeContext apply -k platform/scheduling
+
   Write-Step "Envoy Gateway $EnvoyGatewayVersion"
   Invoke-Native helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm `
     --version $EnvoyGatewayVersion --namespace envoy-gateway-system --create-namespace `
@@ -55,9 +59,10 @@ try {
   # idempotent, so recreate it on every run instead of failing on apply.
   Invoke-Native kubectl --context $KubeContext -n splitly delete job mongo-rs-init --ignore-not-found
   Invoke-Native kubectl --context $KubeContext apply -k apps/splitly/overlays/local
-  Invoke-Native kubectl --context $KubeContext -n splitly rollout status statefulset/mongo --timeout 3m
-  Invoke-Native kubectl --context $KubeContext -n splitly wait --for=condition=complete job/mongo-rs-init --timeout 3m
-  Invoke-Native kubectl --context $KubeContext -n splitly rollout status deployment/api --timeout 3m
+  # The Job finishes once all 3 members joined the replica set and copied the data.
+  Invoke-Native kubectl --context $KubeContext -n splitly wait --for=condition=complete job/mongo-rs-init --timeout 10m
+  Invoke-Native kubectl --context $KubeContext -n splitly rollout status statefulset/mongo --timeout 5m
+  Invoke-Native kubectl --context $KubeContext -n splitly rollout status deployment/api --timeout 5m
   Invoke-Native kubectl --context $KubeContext -n splitly rollout status deployment/web --timeout 3m
 
   Write-Step 'Ready: https://splitly.localhost'

@@ -1,0 +1,78 @@
+# Scaling and voluntary disruptions (node drains, cluster upgrades).
+#
+# The api scales on CPU between 3 and 10 Pods. Each Pod opens at most 20
+# MongoDB connections (maxPoolSize in config.env), so 10 Pods stay at 200
+# connections to the primary, under the 500-connection limit of an Atlas Free
+# cluster (Atlas docs, checked 2026-12-17).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    # Percent of the CPU request (100m). There is no CPU limit, so a busy Pod
+    # can go above 100%.
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      selectPolicy: Max
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+        - type: Pods
+          value: 4
+          periodSeconds: 15
+    # Wait 5 minutes of lower load (the Kubernetes default), then remove at
+    # most 2 Pods per minute, so short dips in traffic do not cause flapping.
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      selectPolicy: Max
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 60
+---
+# At most one Pod of each workload is evicted at a time. For mongo this keeps
+# 2 of 3 members, a majority, during a drain.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: web
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: mongo
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mongo

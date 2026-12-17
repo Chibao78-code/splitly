@@ -7,8 +7,10 @@ labels:
 resources:
   - namespace.yaml
   - guardrails.yaml
+  - network-policies.yaml
   - mongo.yaml
   - mongo-rs-init.yaml
   - api.yaml
   - web.yaml
+  - availability.yaml
   - traffic.yaml

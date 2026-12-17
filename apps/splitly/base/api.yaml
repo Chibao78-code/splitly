@@ -12,7 +12,8 @@ metadata:
   labels:
     app.kubernetes.io/name: api
 spec:
-  replicas: 3 # replaced by an HPA in Sprint 2
+  # No replicas field: the HorizontalPodAutoscaler in hpa.yaml owns it (3-10).
+  # With it here, every `kubectl apply` would reset the count to this value.
   revisionHistoryLimit: 5
   minReadySeconds: 5
   strategy:
@@ -30,8 +31,20 @@ spec:
     spec:
       serviceAccountName: api
       automountServiceAccountToken: false
+      priorityClassName: app-service
       # preStop (10s) + SHUTDOWN_TIMEOUT_MS (25s) + margin
       terminationGracePeriodSeconds: 45
+      # Replace Pods on a lost node after 30s instead of the default 300s.
+      # The api is stateless, so moving early costs nothing.
+      tolerations:
+        - key: node.kubernetes.io/unreachable
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+        - key: node.kubernetes.io/not-ready
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000

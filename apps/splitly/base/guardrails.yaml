@@ -1,5 +1,7 @@
 # Defaults for containers that forget to declare resources, and a ceiling for
-# the whole namespace. Sized for HPA max 10 api Pods + 2 web + mongo.
+# the whole namespace. Sized for the worst case: an api rollout at the HPA
+# maximum (11 x 256Mi), web rollout (3 x 64Mi), 3 mongo members (3 x 768Mi)
+# and mongo-rs-init (256Mi) = 5.4Gi of memory and 2.1 CPU requested.
 apiVersion: v1
 kind: LimitRange
 metadata:
@@ -23,8 +25,8 @@ metadata:
 spec:
   hard:
     requests.cpu: "3"
-    requests.memory: 4Gi
-    limits.memory: 4Gi
+    requests.memory: 6Gi
+    limits.memory: 6Gi
     pods: "25"
     persistentvolumeclaims: "4"
     requests.storage: 10Gi
