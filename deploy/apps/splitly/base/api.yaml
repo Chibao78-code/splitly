@@ -12,7 +12,7 @@ metadata:
   labels:
     app.kubernetes.io/name: api
 spec:
-  # No replicas field: the HorizontalPodAutoscaler in hpa.yaml owns it (3-10).
+  # No replicas field: the HorizontalPodAutoscaler in availability.yaml owns it (3-10).
   # With it here, every `kubectl apply` would reset the count to this value.
   revisionHistoryLimit: 5
   minReadySeconds: 5
