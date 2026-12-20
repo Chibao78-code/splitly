@@ -73,9 +73,10 @@ manifests. It was a separate `splitly-platform` repo until 2026-12-17.
   Done when `docker compose up --build` in this repo serves `http://localhost:8080`.
 - **S1-2 kind cluster.** 1 control plane + 3 workers labelled
   `topology.kubernetes.io/zone=zone-a|b|c`. Done when 4 nodes are Ready.
-- **S1-3 Cluster add-ons, pinned versions.** metrics-server, Envoy Gateway,
-  cloud-provider-kind (`--gateway-channel disabled`), cert-manager with a
-  self-signed CA. Done when `kubectl top nodes` works and a Gateway gets an address.
+- **S1-3 Cluster add-ons, pinned versions.** metrics-server, Envoy Gateway
+  (its Service on fixed NodePorts 30080/30443, which kind maps to
+  `localhost:80/443`), cert-manager with a self-signed CA. Done when
+  `kubectl top nodes` works and a Gateway gets an address.
 - **S1-4 Namespace guardrails.** Pod Security `restricted` (warn/audit first,
   then enforce), LimitRange, ResourceQuota.
 - **S1-5 Workloads.** Kustomize base + `local` overlay: api and web
@@ -86,7 +87,7 @@ manifests. It was a separate `splitly-platform` repo until 2026-12-17.
   listens, and a missing database keeps the pod unready instead of restarting
   it), web probes on `/healthz`, `preStop` sleep 10s,
   `terminationGracePeriodSeconds: 45`, requests/limits based on measurements.
-- **S1-7 Gateway and TLS.** `https://splitly.local`: `/api` -> api, `/` -> web,
+- **S1-7 Gateway and TLS.** `https://splitly.localhost`: `/api` -> api, `/` -> web,
   HTTP -> HTTPS redirect. Done when login and group creation work through it.
 
 ## Sprint 2: scaling and failure scenarios

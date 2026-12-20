@@ -146,7 +146,7 @@ switch ($Scenario) {
       Note "rolled out; a new api Pod sees SCENARIO_CONFIG_MARKER=$seen"
       Start-Sleep -Seconds 30
       Note 'action: revert the config (apply overlays/local)'
-      Invoke-Native kubectl --context $KubeContext apply -k apps/splitly/overlays/local
+      Invoke-Native kubectl --context $KubeContext apply -k (Join-Path $RepoRoot 'apps\splitly\overlays\local')
       Invoke-Native kubectl @ns rollout status deployment/api --timeout 5m
       Note 'reverted and rolled out'
     } finally {
@@ -261,9 +261,10 @@ $primaryAfter = Get-MongoPrimary
 Note "end: MongoDB primary is $primaryAfter"
 Get-NativeOutput kubectl @ns get pods -o wide | Set-Content (Join-Path $dir 'pods-after.txt')
 Get-NativeOutput kubectl @ns get events --sort-by=.lastTimestamp | Set-Content (Join-Path $dir 'events.txt')
-# Elections seen by each member during the run (MongoDB logs one JSON line per state change).
+# Elections seen during the run. Only the member that changes its own state logs
+# id 21358 ("Replica set state transition"); the others log "Member is in new state".
 $elections = foreach ($i in 0..2) {
-  Get-NativeOutput kubectl @ns logs "mongo-$i" -c mongo --since-time=$startedAt | Where-Object { $_ -match '"newState":"PRIMARY"' } |
+  Get-NativeOutput kubectl @ns logs "mongo-$i" -c mongo --since-time=$startedAt | Where-Object { $_ -match '"id":21358,' -and $_ -match '"newState":"PRIMARY"' } |
     ForEach-Object { $j = $_ | ConvertFrom-Json; "mongo-$i became PRIMARY at $($j.t.'$date')" }
 }
 @($elections) | Set-Content (Join-Path $dir 'elections.txt')

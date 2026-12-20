@@ -1,8 +1,8 @@
 # Plan: Splitly on Kubernetes (Project 3)
 
-- Status: Sprint 1 done on 2026-12-17 (`deploy/scripts/smoke-test.ps1` passes 7/7). Sprint 2 manifests and scripts are written but not yet run on a cluster.
+- Status: Sprint 1 done on 2026-12-17 (`deploy/scripts/smoke-test.ps1` passes 7/7). Sprint 2 is deployed on the local cluster (HPA, PDBs, PriorityClasses, 3-member replica set, NetworkPolicies) and checked on 2026-12-18 (smoke test 7/7, `deploy/scripts/check-network-policies.ps1`); the k6 load tests and failure scenarios have not been run yet.
 - Owner: Dinh Chi Bao
-- Updated: 2026-12-17
+- Updated: 2026-12-18
 - Backlog with acceptance criteria: [backlog.md](backlog.md)
 
 ## Goal

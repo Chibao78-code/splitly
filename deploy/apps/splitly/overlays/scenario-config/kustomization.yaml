@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../local
+configMapGenerator:
+  - name: api-config
+    behavior: merge
+    literals:
+      - SCENARIO_CONFIG_MARKER=20261218090840

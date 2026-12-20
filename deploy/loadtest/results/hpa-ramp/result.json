@@ -1,0 +1,27 @@
+{
+    "scenario":  "hpa-ramp",
+    "rate_per_second":  50,
+    "action_at":  "2026-12-18T08:42:03.6720000Z",
+    "requests":  104099,
+    "failed":  0,
+    "failed_percent":  0,
+    "dropped":  0,
+    "latency_ms":  {
+                       "med":  4.6,
+                       "p95":  22.5,
+                       "p99":  78,
+                       "max":  601.1
+                   },
+    "first_failure_s":  null,
+    "last_failure_s":  null,
+    "failures_by_cause":  [
+
+                          ],
+    "failures_by_route":  [
+
+                          ],
+    "slow_over_1s":  0,
+    "slow_window_s":  null,
+    "mongo_primary":  "mongo-0 -\u003e mongo-0",
+    "smoke_after":  "PASS"
+}

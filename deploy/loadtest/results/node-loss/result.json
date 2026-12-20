@@ -1,0 +1,65 @@
+{
+    "scenario":  "node-loss",
+    "rate_per_second":  50,
+    "action_at":  "2026-12-18T08:31:37.4420000Z",
+    "requests":  14834,
+    "failed":  1229,
+    "failed_percent":  8.285,
+    "dropped":  167,
+    "latency_ms":  {
+                       "med":  5.3,
+                       "p95":  1781.3,
+                       "p99":  9511.1,
+                       "max":  10002.8
+                   },
+    "first_failure_s":  0.2,
+    "last_failure_s":  58.3,
+    "failures_by_cause":  [
+                              {
+                                  "cause":  "503",
+                                  "count":  947
+                              },
+                              {
+                                  "cause":  "0 request timeout",
+                                  "count":  276
+                              },
+                              {
+                                  "cause":  "0 dial: unknown errno 113 error with msg `no route to host`",
+                                  "count":  5
+                              },
+                              {
+                                  "cause":  "0 read: connection reset by peer",
+                                  "count":  1
+                              }
+                          ],
+    "failures_by_route":  [
+                              {
+                                  "route":  "GET /api/groups",
+                                  "count":  562
+                              },
+                              {
+                                  "route":  "GET /api/users/me",
+                                  "count":  214
+                              },
+                              {
+                                  "route":  "GET /",
+                                  "count":  166
+                              },
+                              {
+                                  "route":  "GET /api/groups/:id",
+                                  "count":  137
+                              },
+                              {
+                                  "route":  "PATCH /api/users/me",
+                                  "count":  125
+                              },
+                              {
+                                  "route":  "POST /api/auth/login",
+                                  "count":  25
+                              }
+                          ],
+    "slow_over_1s":  0,
+    "slow_window_s":  null,
+    "mongo_primary":  "mongo-1 -\u003e mongo-1",
+    "smoke_after":  "PASS"
+}

@@ -17,10 +17,17 @@ function Test-Tcp([string]$FromDeployment, [string]$TargetHost, [int]$Port) {
   (@(Get-NativeOutput kubectl @ns exec "deployment/$FromDeployment" '--' node -e $js) -join ' ').Trim()
 }
 
-# The web image has no Node.js; busybox nc -z reports whether the port is open.
+# The web image has no Node.js, so busybox nc does the check. nc exits 1 on a
+# timeout, on a refused connection and on an unknown host alike. Only a timeout
+# means NetworkPolicy dropped the packets: it takes the full 3s, while the other
+# failures return at once. The time measured inside the Pod tells them apart.
 function Test-TcpFromWeb([string]$TargetHost, [int]$Port) {
-  Get-NativeOutput kubectl @ns exec deployment/web '--' nc -z -w 3 $TargetHost $Port | Out-Null
-  if ($LASTEXITCODE -eq 0) { 'CONNECTED' } else { 'TIMEOUT' }
+  $sh = "s=`$(date +%s); nc -z -w 3 $TargetHost $Port 2>&1; r=`$?; echo rc=`$r t=`$((`$(date +%s)-s))"
+  $out = (@(Get-NativeOutput kubectl @ns exec deployment/web '--' sh -c $sh) -join ' ').Trim()
+  if ($out -match '(^| )rc=0 ') { 'CONNECTED' }
+  elseif ($out -match '(^| )rc=1 t=([2-9]|\d\d+)$') { 'TIMEOUT' }
+  elseif ($out) { "ERROR $out" }
+  else { 'ERROR kubectl exec failed' }
 }
 
 $checks = @(
@@ -35,24 +42,57 @@ $checks = @(
 $failed = 0
 foreach ($check in $checks) {
   $observed = & $check.run
-  $allowed = $observed -eq 'CONNECTED'
-  $ok = ($check.expect -eq 'allow') -eq $allowed
+  # A block counts only when the connection timed out, because NetworkPolicy
+  # drops the packets. An error or no output (a failed kubectl exec) proves nothing.
+  $ok = if ($check.expect -eq 'allow') { $observed -eq 'CONNECTED' } else { $observed -eq 'TIMEOUT' }
   if (-not $ok) { $failed++ }
   '{0}  {1,-42} expected {2,-5} observed {3}' -f $(if ($ok) { 'PASS' } else { 'FAIL' }), $check.name, $check.expect, $observed
 }
 
 # A Pod outside the namespace (not an Envoy proxy) must not reach the api.
+# The probe Pod comes from a manifest on stdin: `kubectl run --overrides` with
+# JSON fails here, because Windows PowerShell 5.1 drops the double quotes.
 $image = (Get-NativeOutput kubectl @ns get deployment api -o 'jsonpath={.spec.template.spec.containers[0].image}')
-$overrides = '{"spec":{"securityContext":{"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"containers":[{"name":"probe","image":"' + $image + '","command":["sleep","60"],"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}}}]}}'
+$probe = @"
+apiVersion: v1
+kind: Pod
+metadata:
+  name: np-probe
+  namespace: default
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: probe
+      image: $image
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "60"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+"@
 Get-NativeOutput kubectl --context $KubeContext -n default delete pod np-probe --ignore-not-found --wait=true | Out-Null
-Get-NativeOutput kubectl --context $KubeContext -n default run np-probe --image $image --restart=Never --overrides $overrides | Out-Null
+$previous = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+try { $probe | kubectl --context $KubeContext apply -f - 2>$null | Out-Null } finally { $ErrorActionPreference = $previous }
 Get-NativeOutput kubectl --context $KubeContext -n default wait --for=condition=Ready pod/np-probe --timeout 60s | Out-Null
-$js = "const s=require('net').connect({host:'api.splitly.svc.cluster.local',port:5000});s.setTimeout(3000);" +
-  "s.on('connect',()=>{console.log('CONNECTED');process.exit(0)});s.on('timeout',()=>{console.log('TIMEOUT');process.exit(1)});" +
-  "s.on('error',(e)=>{console.log('ERROR '+e.code);process.exit(1)});"
-$observed = (@(Get-NativeOutput kubectl --context $KubeContext -n default exec np-probe '--' node -e $js) -join ' ').Trim()
-Get-NativeOutput kubectl --context $KubeContext -n default delete pod np-probe --wait=false | Out-Null
-$ok = $observed -ne 'CONNECTED'
+if ($LASTEXITCODE -eq 0) {
+  $js = "const s=require('net').connect({host:'api.splitly.svc.cluster.local',port:5000});s.setTimeout(3000);" +
+    "s.on('connect',()=>{console.log('CONNECTED');process.exit(0)});s.on('timeout',()=>{console.log('TIMEOUT');process.exit(1)});" +
+    "s.on('error',(e)=>{console.log('ERROR '+e.code);process.exit(1)});"
+  $observed = (@(Get-NativeOutput kubectl --context $KubeContext -n default exec np-probe '--' node -e $js) -join ' ').Trim()
+} else {
+  $observed = 'ERROR the probe Pod did not become ready'
+}
+Get-NativeOutput kubectl --context $KubeContext -n default delete pod np-probe --ignore-not-found --wait=false | Out-Null
+$ok = $observed -eq 'TIMEOUT'
 if (-not $ok) { $failed++ }
 '{0}  {1,-42} expected {2,-5} observed {3}' -f $(if ($ok) { 'PASS' } else { 'FAIL' }), 'Pod in namespace default -> api:5000', 'block', $observed
 

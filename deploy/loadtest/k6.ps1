@@ -23,7 +23,10 @@ function Start-K6 {
   $ca = Join-Path $LoadTestDir '.local-ca.crt'
   & "$RepoRoot\scripts\export-ca.ps1" -OutFile $ca | Out-Null
 
-  $target = (@(Get-NativeOutput docker inspect -f '{{(index .NetworkSettings.Networks "kind").IPAddress}}' "$ClusterName-control-plane") | Select-Object -First 1)
+  # No double quotes in the format string: Windows PowerShell 5.1 drops them from
+  # native command arguments, and the template would no longer parse.
+  $networks = (@(Get-NativeOutput docker inspect -f '{{json .NetworkSettings.Networks}}' "$ClusterName-control-plane") -join '')
+  $target = if ($networks) { ($networks | ConvertFrom-Json).kind.IPAddress } else { $null }
   if (-not $target) { throw 'Cannot find the control-plane node on the kind network.' }
   $container = "k6-$Name"
   Get-NativeOutput docker rm -f $container | Out-Null

@@ -1,0 +1,2 @@
+# Regenerated after the run: the first version of scenario.ps1 also counted "Member is in new state" lines.
+# Source: MongoDB log id 21358 (Replica set state transition) of the current and previous containers.

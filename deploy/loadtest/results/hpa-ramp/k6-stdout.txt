@@ -1,0 +1,16 @@
+﻿{
+  "profile": "ramp",
+  "rate": null,
+  "duration": null,
+  "requests": 104099,
+  "failed": 0,
+  "failed_rate": 0,
+  "dropped_iterations": 0,
+  "latency_ms": {
+    "med": 4.6,
+    "p95": 22.5,
+    "p99": 78,
+    "max": 601.1
+  },
+  "max_vus": 50
+}

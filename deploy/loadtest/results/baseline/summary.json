@@ -1,0 +1,16 @@
+{
+  "profile": "baseline",
+  "rate": null,
+  "duration": null,
+  "requests": 2401,
+  "failed": 0,
+  "failed_rate": 0,
+  "dropped_iterations": 0,
+  "latency_ms": {
+    "med": 4.7,
+    "p95": 10.5,
+    "p99": 61.2,
+    "max": 81.2
+  },
+  "max_vus": 20
+}

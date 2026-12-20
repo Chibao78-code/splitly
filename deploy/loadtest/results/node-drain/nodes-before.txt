@@ -1,0 +1,5 @@
+NAME                    STATUS   ROLES           AGE   VERSION   ZONE
+splitly-control-plane   Ready    control-plane   28h   v1.37.0   
+splitly-worker          Ready    <none>          28h   v1.37.0   zone-a
+splitly-worker2         Ready    <none>          28h   v1.37.0   zone-b
+splitly-worker3         Ready    <none>          28h   v1.37.0   zone-c

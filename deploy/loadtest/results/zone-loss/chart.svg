@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="726" viewBox="0 0 980 726" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="24" font-size="15" font-weight="600">zone-loss: 14780 requests, 4043 failed, p95 7320.4 ms, p99 10000.3 ms, max 10004.5 ms</text>
+<text x="64" y="42" fill="#6b7280">Time in minutes since the run started (2026-12-18T08:36:04Z). Numbered lines: scenario actions.</text>
+<text x="64" y="68" font-weight="600">api Pods</text>
+<rect x="64" y="74" width="892" height="110" fill="#f9fafb" stroke="#e5e7eb"/>
+<line x1="64" x2="956" y1="184" y2="184" stroke="#e5e7eb"/>
+<text x="58" y="188" text-anchor="end" fill="#6b7280">0</text>
+<line x1="64" x2="956" y1="129" y2="129" stroke="#e5e7eb"/>
+<text x="58" y="133" text-anchor="end" fill="#6b7280">2</text>
+<line x1="64" x2="956" y1="74" y2="74" stroke="#e5e7eb"/>
+<text x="58" y="78" text-anchor="end" fill="#6b7280">4</text>
+<path d="M64.0,74.0 H74.9 V74.0 H85.3 V74.0 H95.9 V74.0 H106.5 V74.0 H117.0 V74.0 H127.4 V74.0 H137.9 V74.0 H148.5 V74.0 H159.2 V74.0 H169.8 V74.0 H180.4 V74.0 H190.9 V74.0 H201.5 V74.0 H211.9 V74.0 H222.3 V74.0 H232.5 V74.0 H242.7 V74.0 H253.1 V74.0 H263.5 V74.0 H273.9 V74.0 H284.5 V74.0 H294.8 V74.0 H305.5 V74.0 H316.1 V74.0 H326.5 V74.0 H337.2 V74.0 H347.7 V74.0 H358.2 V74.0 H368.7 V74.0 H379.2 V74.0 H389.7 V74.0 H400.1 V74.0 H410.5 V74.0 H420.8 V74.0 H431.3 V74.0 H441.9 V74.0 H452.3 V74.0 H462.9 V74.0 H473.8 V74.0 H484.1 V74.0 H494.8 V74.0 H505.4 V74.0 H515.9 V74.0 H526.2 V74.0 H536.7 V74.0 H547.2 V74.0 H557.9 V74.0 H568.5 V74.0 H579.0 V74.0 H589.5 V74.0 H600.2 V74.0 H611.0 V74.0 H621.6 V74.0 H632.1 V74.0 H642.6 V74.0 H652.9 V74.0 H663.6 V74.0 H674.2 V74.0 H684.6 V74.0 H695.4 V74.0 H705.7 V74.0 H716.1 V74.0 H726.7 V74.0 H737.3 V74.0 H747.8 V74.0 H758.1 V74.0 H768.5 V74.0 H779.0 V74.0 H789.3 V74.0 H799.7 V74.0 H810.0 V74.0 H820.3 V74.0 H830.6 V74.0 H841.0 V74.0 H851.6 V74.0 H862.0 V74.0 H872.4 V74.0 H882.7 V74.0 H893.1 V74.0 H903.5 V74.0 H913.8 V74.0 H924.4 V74.0 H935.0 V74.0 H945.6 V74.0 H956.0 V74.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="853" x2="867" y1="64" y2="64" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="871" y="68" fill="#374151">HPA desired</text>
+<path d="M64.0,74.0 H74.9 V74.0 H85.3 V74.0 H95.9 V74.0 H106.5 V74.0 H117.0 V74.0 H127.4 V74.0 H137.9 V74.0 H148.5 V74.0 H159.2 V74.0 H169.8 V74.0 H180.4 V74.0 H190.9 V74.0 H201.5 V74.0 H211.9 V74.0 H222.3 V74.0 H232.5 V74.0 H242.7 V74.0 H253.1 V74.0 H263.5 V74.0 H273.9 V74.0 H284.5 V74.0 H294.8 V74.0 H305.5 V74.0 H316.1 V74.0 H326.5 V74.0 H337.2 V74.0 H347.7 V129.0 H358.2 V129.0 H368.7 V129.0 H379.2 V129.0 H389.7 V129.0 H400.1 V129.0 H410.5 V129.0 H420.8 V129.0 H431.3 V129.0 H441.9 V129.0 H452.3 V74.0 H462.9 V74.0 H473.8 V74.0 H484.1 V74.0 H494.8 V74.0 H505.4 V74.0 H515.9 V74.0 H526.2 V74.0 H536.7 V74.0 H547.2 V74.0 H557.9 V74.0 H568.5 V74.0 H579.0 V74.0 H589.5 V74.0 H600.2 V74.0 H611.0 V74.0 H621.6 V74.0 H632.1 V74.0 H642.6 V74.0 H652.9 V74.0 H663.6 V74.0 H674.2 V74.0 H684.6 V74.0 H695.4 V74.0 H705.7 V74.0 H716.1 V74.0 H726.7 V74.0 H737.3 V74.0 H747.8 V74.0 H758.1 V74.0 H768.5 V74.0 H779.0 V74.0 H789.3 V74.0 H799.7 V74.0 H810.0 V74.0 H820.3 V74.0 H830.6 V74.0 H841.0 V74.0 H851.6 V74.0 H862.0 V74.0 H872.4 V74.0 H882.7 V74.0 H893.1 V74.0 H903.5 V74.0 H913.8 V74.0 H924.4 V74.0 H935.0 V74.0 H945.6 V74.0 H956.0 V74.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<line x1="792" x2="806" y1="64" y2="64" stroke="#2563eb" stroke-width="2"/>
+<text x="810" y="68" fill="#374151">Ready</text>
+<text x="64" y="218" font-weight="600">Other components (Ready)</text>
+<rect x="64" y="224" width="892" height="110" fill="#f9fafb" stroke="#e5e7eb"/>
+<line x1="64" x2="956" y1="334" y2="334" stroke="#e5e7eb"/>
+<text x="58" y="338" text-anchor="end" fill="#6b7280">0</text>
+<line x1="64" x2="956" y1="279" y2="279" stroke="#e5e7eb"/>
+<text x="58" y="283" text-anchor="end" fill="#6b7280">2</text>
+<line x1="64" x2="956" y1="224" y2="224" stroke="#e5e7eb"/>
+<text x="58" y="228" text-anchor="end" fill="#6b7280">4</text>
+<path d="M64.0,279.0 H74.9 V279.0 H85.3 V279.0 H95.9 V279.0 H106.5 V279.0 H117.0 V279.0 H127.4 V279.0 H137.9 V279.0 H148.5 V279.0 H159.2 V279.0 H169.8 V279.0 H180.4 V279.0 H190.9 V279.0 H201.5 V279.0 H211.9 V279.0 H222.3 V279.0 H232.5 V279.0 H242.7 V279.0 H253.1 V279.0 H263.5 V279.0 H273.9 V279.0 H284.5 V279.0 H294.8 V279.0 H305.5 V279.0 H316.1 V279.0 H326.5 V279.0 H337.2 V279.0 H347.7 V306.5 H358.2 V306.5 H368.7 V306.5 H379.2 V306.5 H389.7 V306.5 H400.1 V306.5 H410.5 V306.5 H420.8 V306.5 H431.3 V279.0 H441.9 V279.0 H452.3 V279.0 H462.9 V279.0 H473.8 V279.0 H484.1 V279.0 H494.8 V279.0 H505.4 V279.0 H515.9 V279.0 H526.2 V279.0 H536.7 V279.0 H547.2 V279.0 H557.9 V279.0 H568.5 V279.0 H579.0 V279.0 H589.5 V279.0 H600.2 V279.0 H611.0 V279.0 H621.6 V279.0 H632.1 V279.0 H642.6 V279.0 H652.9 V279.0 H663.6 V279.0 H674.2 V279.0 H684.6 V279.0 H695.4 V279.0 H705.7 V279.0 H716.1 V279.0 H726.7 V279.0 H737.3 V279.0 H747.8 V279.0 H758.1 V279.0 H768.5 V279.0 H779.0 V279.0 H789.3 V279.0 H799.7 V279.0 H810.0 V279.0 H820.3 V279.0 H830.6 V279.0 H841.0 V279.0 H851.6 V279.0 H862.0 V279.0 H872.4 V279.0 H882.7 V279.0 H893.1 V279.0 H903.5 V279.0 H913.8 V279.0 H924.4 V279.0 H935.0 V279.0 H945.6 V279.0 H956.0 V279.0" fill="none" stroke="#db2777" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="909" x2="923" y1="214" y2="214" stroke="#db2777" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="927" y="218" fill="#374151">web</text>
+<path d="M64.0,251.5 H74.9 V251.5 H85.3 V251.5 H95.9 V251.5 H106.5 V251.5 H117.0 V251.5 H127.4 V251.5 H137.9 V251.5 H148.5 V251.5 H159.2 V251.5 H169.8 V251.5 H180.4 V251.5 H190.9 V251.5 H201.5 V251.5 H211.9 V251.5 H222.3 V251.5 H232.5 V251.5 H242.7 V251.5 H253.1 V251.5 H263.5 V251.5 H273.9 V251.5 H284.5 V251.5 H294.8 V251.5 H305.5 V251.5 H316.1 V251.5 H326.5 V251.5 H337.2 V251.5 H347.7 V279.0 H358.2 V279.0 H368.7 V279.0 H379.2 V279.0 H389.7 V279.0 H400.1 V279.0 H410.5 V279.0 H420.8 V279.0 H431.3 V279.0 H441.9 V279.0 H452.3 V279.0 H462.9 V279.0 H473.8 V279.0 H484.1 V279.0 H494.8 V279.0 H505.4 V279.0 H515.9 V279.0 H526.2 V279.0 H536.7 V279.0 H547.2 V279.0 H557.9 V279.0 H568.5 V279.0 H579.0 V279.0 H589.5 V279.0 H600.2 V279.0 H611.0 V279.0 H621.6 V251.5 H632.1 V251.5 H642.6 V251.5 H652.9 V251.5 H663.6 V251.5 H674.2 V251.5 H684.6 V251.5 H695.4 V251.5 H705.7 V251.5 H716.1 V251.5 H726.7 V251.5 H737.3 V251.5 H747.8 V251.5 H758.1 V251.5 H768.5 V251.5 H779.0 V251.5 H789.3 V251.5 H799.7 V251.5 H810.0 V251.5 H820.3 V251.5 H830.6 V251.5 H841.0 V251.5 H851.6 V251.5 H862.0 V251.5 H872.4 V251.5 H882.7 V251.5 H893.1 V251.5 H903.5 V251.5 H913.8 V251.5 H924.4 V251.5 H935.0 V251.5 H945.6 V251.5 H956.0 V251.5" fill="none" stroke="#16a34a" stroke-width="2"/>
+<line x1="848" x2="862" y1="214" y2="214" stroke="#16a34a" stroke-width="2"/>
+<text x="866" y="218" fill="#374151">mongo</text>
+<path d="M64.0,224.0 H74.9 V224.0 H85.3 V224.0 H95.9 V224.0 H106.5 V224.0 H117.0 V224.0 H127.4 V224.0 H137.9 V224.0 H148.5 V224.0 H159.2 V224.0 H169.8 V224.0 H180.4 V224.0 H190.9 V224.0 H201.5 V224.0 H211.9 V224.0 H222.3 V224.0 H232.5 V224.0 H242.7 V224.0 H253.1 V224.0 H263.5 V224.0 H273.9 V224.0 H284.5 V224.0 H294.8 V224.0 H305.5 V224.0 H316.1 V224.0 H326.5 V224.0 H337.2 V251.5 H347.7 V251.5 H358.2 V251.5 H368.7 V251.5 H379.2 V251.5 H389.7 V251.5 H400.1 V251.5 H410.5 V251.5 H420.8 V251.5 H431.3 V251.5 H441.9 V251.5 H452.3 V251.5 H462.9 V251.5 H473.8 V251.5 H484.1 V251.5 H494.8 V251.5 H505.4 V251.5 H515.9 V251.5 H526.2 V251.5 H536.7 V251.5 H547.2 V251.5 H557.9 V251.5 H568.5 V224.0 H579.0 V224.0 H589.5 V224.0 H600.2 V224.0 H611.0 V224.0 H621.6 V224.0 H632.1 V224.0 H642.6 V224.0 H652.9 V224.0 H663.6 V224.0 H674.2 V224.0 H684.6 V224.0 H695.4 V224.0 H705.7 V224.0 H716.1 V224.0 H726.7 V224.0 H737.3 V224.0 H747.8 V224.0 H758.1 V224.0 H768.5 V224.0 H779.0 V224.0 H789.3 V224.0 H799.7 V224.0 H810.0 V224.0 H820.3 V224.0 H830.6 V224.0 H841.0 V224.0 H851.6 V224.0 H862.0 V224.0 H872.4 V224.0 H882.7 V224.0 H893.1 V224.0 H903.5 V224.0 H913.8 V224.0 H924.4 V224.0 H935.0 V224.0 H945.6 V224.0 H956.0 V224.0" fill="none" stroke="#6b7280" stroke-width="2"/>
+<line x1="787" x2="801" y1="214" y2="214" stroke="#6b7280" stroke-width="2"/>
+<text x="805" y="218" fill="#374151">nodes</text>
+<text x="64" y="368" font-weight="600">HPA CPU (% of the 100m request)</text>
+<rect x="64" y="374" width="892" height="110" fill="#f9fafb" stroke="#e5e7eb"/>
+<line x1="64" x2="956" y1="484" y2="484" stroke="#e5e7eb"/>
+<text x="58" y="488" text-anchor="end" fill="#6b7280">0</text>
+<line x1="64" x2="956" y1="429" y2="429" stroke="#e5e7eb"/>
+<text x="58" y="433" text-anchor="end" fill="#6b7280">50</text>
+<line x1="64" x2="956" y1="374" y2="374" stroke="#e5e7eb"/>
+<text x="58" y="378" text-anchor="end" fill="#6b7280">100</text>
+<line x1="64" x2="956" y1="407" y2="407" stroke="#ea580c" stroke-dasharray="2 3"/>
+<text x="952" y="403" text-anchor="end" fill="#ea580c">target 70%</text>
+<path d="M64.0,412.5 H74.9 V412.5 H85.3 V412.5 H95.9 V412.5 H106.5 V421.3 H117.0 V421.3 H127.4 V421.3 H137.9 V421.3 H148.5 V449.9 H159.2 V449.9 H169.8 V449.9 H180.4 V449.9 H190.9 V408.1 H201.5 V408.1 H211.9 V408.1 H222.3 V408.1 H232.5 V414.7 H242.7 V414.7 H253.1 V414.7 H263.5 V414.7 H273.9 V414.7 H284.5 V436.7 H294.8 V436.7 H305.5 V436.7 H316.1 V436.7 H326.5 V434.5 H337.2 V434.5 H347.7 V434.5 H358.2 V434.5 H368.7 V421.3 H379.2 V421.3 H389.7 V421.3 H400.1 V421.3 H410.5 V419.1 H420.8 V419.1 H431.3 V419.1 H441.9 V419.1 H452.3 V411.4 H462.9 V411.4 H473.8 V411.4 H484.1 V411.4 H494.8 V411.4 H505.4 V423.5 H515.9 V423.5 H526.2 V423.5 H536.7 V423.5 H547.2 V424.6 H557.9 V424.6 H568.5 V424.6 H579.0 V424.6 H589.5 V451.0 H600.2 V451.0 H611.0 V451.0 H621.6 V451.0 H632.1 V444.4 H642.6 V444.4 H652.9 V444.4 H663.6 V444.4 H674.2 V453.2 H684.6 V453.2 H695.4 V453.2 H705.7 V453.2 H716.1 V453.2 H726.7 V444.4 H737.3 V444.4 H747.8 V444.4 H758.1 V444.4 H768.5 V416.9 H779.0 V416.9 H789.3 V416.9 H799.7 V416.9 H810.0 V409.2 H820.3 V409.2 H830.6 V409.2 H841.0 V409.2 H851.6 V413.6 H862.0 V413.6 H872.4 V413.6 H882.7 V413.6 H893.1 V413.6 H903.5 V416.9 H913.8 V416.9 H924.4 V416.9 H935.0 V416.9 H945.6 V425.7 H956.0 V425.7" fill="none" stroke="#ea580c" stroke-width="2"/>
+<line x1="909" x2="923" y1="364" y2="364" stroke="#ea580c" stroke-width="2"/>
+<text x="927" y="368" fill="#374151">CPU</text>
+<text x="64" y="518" font-weight="600">Requests per 5 s: failed (red), slower than 1 s (amber)</text>
+<rect x="64" y="524" width="892" height="110" fill="#f9fafb" stroke="#e5e7eb"/>
+<line x1="64" x2="956" y1="634" y2="634" stroke="#e5e7eb"/>
+<text x="58" y="638" text-anchor="end" fill="#6b7280">0</text>
+<line x1="64" x2="956" y1="579" y2="579" stroke="#e5e7eb"/>
+<text x="58" y="583" text-anchor="end" fill="#6b7280">92</text>
+<line x1="64" x2="956" y1="524" y2="524" stroke="#e5e7eb"/>
+<text x="58" y="528" text-anchor="end" fill="#6b7280">183</text>
+<rect x="226.2" y="619.0" width="14.2" height="15.0" fill="#f59e0b" opacity="0.85"/>
+<rect x="196.7" y="631.0" width="14.2" height="3.0" fill="#dc2626" opacity="0.85"/>
+<rect x="226.2" y="524.0" width="14.2" height="110.0" fill="#dc2626" opacity="0.85"/>
+<rect x="241.0" y="551.7" width="14.2" height="82.3" fill="#dc2626" opacity="0.85"/>
+<rect x="255.7" y="544.4" width="14.2" height="89.6" fill="#dc2626" opacity="0.85"/>
+<rect x="270.5" y="540.2" width="14.2" height="93.8" fill="#dc2626" opacity="0.85"/>
+<rect x="285.2" y="552.3" width="14.2" height="81.7" fill="#dc2626" opacity="0.85"/>
+<rect x="300.0" y="547.4" width="14.2" height="86.6" fill="#dc2626" opacity="0.85"/>
+<rect x="314.7" y="560.7" width="14.2" height="73.3" fill="#dc2626" opacity="0.85"/>
+<rect x="329.5" y="531.8" width="14.2" height="102.2" fill="#dc2626" opacity="0.85"/>
+<rect x="344.2" y="569.1" width="14.2" height="64.9" fill="#dc2626" opacity="0.85"/>
+<rect x="359.0" y="563.7" width="14.2" height="70.3" fill="#dc2626" opacity="0.85"/>
+<rect x="373.7" y="561.9" width="14.2" height="72.1" fill="#dc2626" opacity="0.85"/>
+<rect x="388.4" y="543.2" width="14.2" height="90.8" fill="#dc2626" opacity="0.85"/>
+<rect x="403.2" y="560.7" width="14.2" height="73.3" fill="#dc2626" opacity="0.85"/>
+<rect x="417.9" y="570.9" width="14.2" height="63.1" fill="#dc2626" opacity="0.85"/>
+<rect x="432.7" y="539.6" width="14.2" height="94.4" fill="#dc2626" opacity="0.85"/>
+<rect x="447.4" y="570.9" width="14.2" height="63.1" fill="#dc2626" opacity="0.85"/>
+<rect x="462.2" y="545.6" width="14.2" height="88.4" fill="#dc2626" opacity="0.85"/>
+<rect x="476.9" y="551.7" width="14.2" height="82.3" fill="#dc2626" opacity="0.85"/>
+<rect x="491.7" y="561.9" width="14.2" height="72.1" fill="#dc2626" opacity="0.85"/>
+<rect x="506.4" y="567.9" width="14.2" height="66.1" fill="#dc2626" opacity="0.85"/>
+<rect x="521.2" y="563.1" width="14.2" height="70.9" fill="#dc2626" opacity="0.85"/>
+<rect x="535.9" y="551.0" width="14.2" height="83.0" fill="#dc2626" opacity="0.85"/>
+<rect x="550.7" y="555.3" width="14.2" height="78.7" fill="#dc2626" opacity="0.85"/>
+<rect x="565.4" y="587.1" width="14.2" height="46.9" fill="#dc2626" opacity="0.85"/>
+<rect x="580.2" y="536.0" width="14.2" height="98.0" fill="#dc2626" opacity="0.85"/>
+<rect x="594.9" y="569.7" width="14.2" height="64.3" fill="#dc2626" opacity="0.85"/>
+<rect x="609.7" y="557.7" width="14.2" height="76.3" fill="#dc2626" opacity="0.85"/>
+<rect x="624.4" y="549.2" width="14.2" height="84.8" fill="#dc2626" opacity="0.85"/>
+<rect x="639.2" y="557.1" width="14.2" height="76.9" fill="#dc2626" opacity="0.85"/>
+<rect x="653.9" y="563.1" width="14.2" height="70.9" fill="#dc2626" opacity="0.85"/>
+<rect x="668.7" y="592.5" width="14.2" height="41.5" fill="#dc2626" opacity="0.85"/>
+<rect x="683.4" y="619.6" width="14.2" height="14.4" fill="#dc2626" opacity="0.85"/>
+<line x1="64" x2="64" y1="634" y2="639" stroke="#6b7280"/>
+<text x="64" y="652" text-anchor="middle" fill="#6b7280">0</text>
+<line x1="240.97183727320524" x2="240.97183727320524" y1="634" y2="639" stroke="#6b7280"/>
+<text x="240.97183727320524" y="652" text-anchor="middle" fill="#6b7280">1</text>
+<line x1="417.9436745464105" x2="417.9436745464105" y1="634" y2="639" stroke="#6b7280"/>
+<text x="417.9436745464105" y="652" text-anchor="middle" fill="#6b7280">2</text>
+<line x1="594.9155118196157" x2="594.9155118196157" y1="634" y2="639" stroke="#6b7280"/>
+<text x="594.9155118196157" y="652" text-anchor="middle" fill="#6b7280">3</text>
+<line x1="771.887349092821" x2="771.887349092821" y1="634" y2="639" stroke="#6b7280"/>
+<text x="771.887349092821" y="652" text-anchor="middle" fill="#6b7280">4</text>
+<line x1="948.8591863660262" x2="948.8591863660262" y1="634" y2="639" stroke="#6b7280"/>
+<text x="948.8591863660262" y="652" text-anchor="middle" fill="#6b7280">5</text>
+<line x1="199.0" x2="199.0" y1="66" y2="634" stroke="#111827" stroke-dasharray="3 3" opacity="0.6"/>
+<text x="199.0" y="64" text-anchor="middle" font-weight="600">1</text>
+<text x="64" y="676">1. 08:36:50Z  docker kill splitly-worker3 (zone-c): the node stops at once, like a power failure</text>
+<line x1="554.6" x2="554.6" y1="66" y2="634" stroke="#111827" stroke-dasharray="3 3" opacity="0.6"/>
+<text x="554.6" y="64" text-anchor="middle" font-weight="600">2</text>
+<text x="64" y="693">2. 08:38:50Z  docker start splitly-worker3</text>
+</svg>

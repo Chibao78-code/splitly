@@ -1,0 +1,124 @@
+LAST SEEN   TYPE      REASON                         OBJECT                        MESSAGE
+16m         Normal    SuccessfulCreate               replicaset/web-7c8d878794     Created pod: web-7c8d878794-tv2np
+16m         Normal    Scheduled                      pod/web-7c8d878794-tv2np      Successfully assigned splitly/web-7c8d878794-tv2np to splitly-worker2
+16m         Normal    Created                        pod/web-7c8d878794-tv2np      Container created
+16m         Normal    Pulled                         pod/web-7c8d878794-tv2np      Container image "splitly-web:332213f" already present on machine and can be accessed by the pod
+16m         Normal    ScalingReplicaSet              deployment/web                Scaled up replica set web-7c8d878794 from 0 to 1
+16m         Normal    Scheduled                      pod/api-55f46c694b-95kxd      Successfully assigned splitly/api-55f46c694b-95kxd to splitly-worker2
+16m         Normal    Pulled                         pod/api-55f46c694b-95kxd      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+16m         Normal    Created                        pod/api-55f46c694b-95kxd      Container created
+16m         Normal    Started                        pod/api-55f46c694b-95kxd      Container started
+16m         Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-95kxd
+16m         Normal    ScalingReplicaSet              deployment/api                Scaled up replica set api-55f46c694b from 0 to 1
+16m         Warning   Unhealthy                      pod/web-7c8d878794-tv2np      Readiness probe failed: Get "http://10.244.2.10:8080/healthz": dial tcp 10.244.2.10:8080: connect: connection refused
+16m         Normal    Started                        pod/web-7c8d878794-tv2np      Container started
+16m         Normal    Killing                        pod/web-77c8d6566b-ftkkc      Stopping container web
+16m         Normal    ScalingReplicaSet              deployment/web                Scaled down replica set web-77c8d6566b from 2 to 1
+16m         Normal    ScalingReplicaSet              deployment/web                Scaled up replica set web-7c8d878794 from 1 to 2
+16m         Normal    Scheduled                      pod/web-7c8d878794-9h6wc      Successfully assigned splitly/web-7c8d878794-9h6wc to splitly-worker3
+16m         Normal    SuccessfulDelete               replicaset/web-77c8d6566b     Deleted pod: web-77c8d6566b-ftkkc
+16m         Normal    SuccessfulCreate               replicaset/web-7c8d878794     Created pod: web-7c8d878794-9h6wc
+16m         Warning   Unhealthy                      pod/api-55f46c694b-95kxd      Readiness probe failed: Get "http://10.244.2.9:5000/readyz": dial tcp 10.244.2.9:5000: connect: connection refused
+16m         Normal    Started                        pod/web-7c8d878794-9h6wc      Container started
+16m         Normal    Pulled                         pod/web-7c8d878794-9h6wc      Container image "splitly-web:332213f" already present on machine and can be accessed by the pod
+16m         Normal    Created                        pod/web-7c8d878794-9h6wc      Container created
+16m         Warning   Unhealthy                      pod/web-7c8d878794-9h6wc      Readiness probe failed: Get "http://10.244.3.6:8080/healthz": dial tcp 10.244.3.6:8080: connect: connection refused
+16m         Normal    SuccessfulDelete               replicaset/web-77c8d6566b     Deleted pod: web-77c8d6566b-g2rkr
+16m         Normal    Killing                        pod/web-77c8d6566b-g2rkr      Stopping container web
+16m         Normal    ScalingReplicaSet              deployment/web                Scaled down replica set web-77c8d6566b from 1 to 0
+16m         Warning   Unhealthy                      pod/web-77c8d6566b-g2rkr      Readiness probe failed: Get "http://10.244.1.3:8080/healthz": dial tcp 10.244.1.3:8080: connect: connection refused
+16m         Normal    Started                        pod/api-55f46c694b-fxj7s      Container started
+16m         Normal    Created                        pod/api-55f46c694b-fxj7s      Container created
+16m         Normal    Pulled                         pod/api-55f46c694b-fxj7s      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+16m         Normal    Scheduled                      pod/api-55f46c694b-fxj7s      Successfully assigned splitly/api-55f46c694b-fxj7s to splitly-worker3
+16m         Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-fxj7s
+16m         Normal    Killing                        pod/api-7465d74b58-x9fdq      Stopping container api
+16m         Normal    SuccessfulDelete               replicaset/api-7465d74b58     Deleted pod: api-7465d74b58-x9fdq
+16m         Normal    ScalingReplicaSet              deployment/api                Scaled down replica set api-7465d74b58 from 3 to 2
+16m         Normal    ScalingReplicaSet              deployment/api                Scaled up replica set api-55f46c694b from 1 to 2
+16m         Warning   Unhealthy                      pod/api-55f46c694b-fxj7s      Readiness probe failed: Get "http://10.244.3.7:5000/readyz": dial tcp 10.244.3.7:5000: connect: connection refused
+16m         Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-lnl9s
+16m         Normal    SuccessfulDelete               replicaset/api-7465d74b58     Deleted pod: api-7465d74b58-bq7tz
+16m         Normal    Started                        pod/api-55f46c694b-lnl9s      Container started
+16m         Normal    ScalingReplicaSet              deployment/api                Scaled down replica set api-7465d74b58 from 2 to 1
+16m         Normal    Created                        pod/api-55f46c694b-lnl9s      Container created
+16m         Normal    Pulled                         pod/api-55f46c694b-lnl9s      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+16m         Normal    Scheduled                      pod/api-55f46c694b-lnl9s      Successfully assigned splitly/api-55f46c694b-lnl9s to splitly-worker
+16m         Normal    Killing                        pod/api-7465d74b58-bq7tz      Stopping container api
+16m         Normal    ScalingReplicaSet              deployment/api                Scaled up replica set api-55f46c694b from 2 to 3
+15m         Warning   Unhealthy                      pod/api-55f46c694b-lnl9s      Readiness probe failed: Get "http://10.244.1.8:5000/readyz": dial tcp 10.244.1.8:5000: connect: connection refused
+15m         Normal    ScalingReplicaSet              deployment/api                Scaled down replica set api-7465d74b58 from 1 to 0
+15m         Normal    SuccessfulDelete               replicaset/api-7465d74b58     Deleted pod: api-7465d74b58-f4jjn
+15m         Normal    Killing                        pod/api-7465d74b58-f4jjn      Stopping container api
+15m         Normal    SuccessfulRescale              horizontalpodautoscaler/api   New size: 4; reason: cpu resource utilization (percentage of request) above target
+15m         Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-fjzcr
+15m         Normal    ScalingReplicaSet              deployment/api                Scaled up replica set api-55f46c694b from 3 to 4
+15m         Normal    Scheduled                      pod/api-55f46c694b-fjzcr      Successfully assigned splitly/api-55f46c694b-fjzcr to splitly-worker2
+15m         Normal    Pulled                         pod/api-55f46c694b-fjzcr      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+15m         Normal    Created                        pod/api-55f46c694b-fjzcr      Container created
+15m         Normal    Started                        pod/api-55f46c694b-fjzcr      Container started
+15m         Warning   Unhealthy                      pod/api-55f46c694b-fjzcr      Readiness probe failed: Get "http://10.244.2.11:5000/readyz": dial tcp 10.244.2.11:5000: connect: connection refused
+9m31s       Normal    Killing                        pod/mongo-0                   Stopping container mongo
+9m31s       Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-hdlkd
+9m31s       Normal    Killing                        pod/api-55f46c694b-fjzcr      Stopping container api
+9m31s       Normal    Scheduled                      pod/api-55f46c694b-hdlkd      Successfully assigned splitly/api-55f46c694b-hdlkd to splitly-worker
+9m31s       Normal    Killing                        pod/web-7c8d878794-tv2np      Stopping container web
+9m31s       Normal    SuccessfulCreate               replicaset/web-7c8d878794     Created pod: web-7c8d878794-8fpq6
+9m31s       Normal    Scheduled                      pod/web-7c8d878794-8fpq6      Successfully assigned splitly/web-7c8d878794-8fpq6 to splitly-worker
+9m30s       Normal    Started                        pod/api-55f46c694b-hdlkd      Container started
+9m30s       Normal    Pulled                         pod/web-7c8d878794-8fpq6      Container image "splitly-web:332213f" already present on machine and can be accessed by the pod
+9m30s       Normal    Pulled                         pod/api-55f46c694b-hdlkd      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+9m30s       Normal    Created                        pod/api-55f46c694b-hdlkd      Container created
+9m30s       Warning   Unhealthy                      pod/web-7c8d878794-8fpq6      Readiness probe failed: Get "http://10.244.1.9:8080/healthz": dial tcp 10.244.1.9:8080: connect: connection refused
+9m30s       Normal    Started                        pod/web-7c8d878794-8fpq6      Container started
+9m30s       Normal    Created                        pod/web-7c8d878794-8fpq6      Container created
+9m29s       Warning   Unhealthy                      pod/api-55f46c694b-hdlkd      Readiness probe failed: Get "http://10.244.1.10:5000/readyz": dial tcp 10.244.1.10:5000: connect: connection refused
+9m22s       Warning   Unhealthy                      pod/mongo-0                   Readiness probe failed: MongoServerSelectionError: The server is in quiesce mode and will shut down
+9m20s       Normal    Scheduled                      pod/api-55f46c694b-rrgmh      Successfully assigned splitly/api-55f46c694b-rrgmh to splitly-worker3
+9m20s       Normal    Pulled                         pod/api-55f46c694b-rrgmh      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+9m20s       Normal    Created                        pod/api-55f46c694b-rrgmh      Container created
+9m20s       Normal    Started                        pod/api-55f46c694b-rrgmh      Container started
+9m20s       Normal    Killing                        pod/api-55f46c694b-95kxd      Stopping container api
+9m20s       Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-rrgmh
+9m19s       Warning   Unhealthy                      pod/api-55f46c694b-rrgmh      Readiness probe failed: Get "http://10.244.3.10:5000/readyz": dial tcp 10.244.3.10:5000: connect: connection refused
+9m15s       Warning   Unhealthy                      pod/mongo-0                   Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: container is in CONTAINER_EXITED state
+9m14s       Warning   FailedScheduling               pod/mongo-0                   0/4 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable, 2 node(s) didn't match PersistentVolume's node affinity. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+9m14s       Normal    SuccessfulCreate               statefulset/mongo             Create Pod mongo-0 in StatefulSet mongo successful
+8m38s       Warning   FailedScheduling               pod/mongo-0                   0/4 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity, 2 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+8m38s       Normal    Created                        pod/mongo-0                   Container created
+8m38s       Normal    Pulled                         pod/mongo-0                   Container image "mongo:7.0.50" already present on machine and can be accessed by the pod
+8m38s       Normal    Scheduled                      pod/mongo-0                   Successfully assigned splitly/mongo-0 to splitly-worker2
+8m37s       Normal    Started                        pod/mongo-0                   Container started
+3m29s       Warning   NodeNotReady                   pod/web-7c8d878794-8fpq6      Node is not ready
+3m29s       Warning   NodeNotReady                   pod/api-55f46c694b-lnl9s      Node is not ready
+3m29s       Warning   NodeNotReady                   pod/api-55f46c694b-hdlkd      Node is not ready
+3m29s       Warning   NodeNotReady                   pod/mongo-2                   Node is not ready
+2m59s       Normal    Pulled                         pod/api-55f46c694b-fhr7s      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+2m59s       Normal    Scheduled                      pod/api-55f46c694b-fhr7s      Successfully assigned splitly/api-55f46c694b-fhr7s to splitly-worker2
+2m59s       Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-7rmnq
+2m59s       Normal    Pulled                         pod/api-55f46c694b-7rmnq      Container image "splitly-api:332213f" already present on machine and can be accessed by the pod
+2m59s       Normal    Created                        pod/api-55f46c694b-7rmnq      Container created
+2m59s       Normal    Scheduled                      pod/web-7c8d878794-8rtcj      Successfully assigned splitly/web-7c8d878794-8rtcj to splitly-worker2
+2m59s       Normal    Pulled                         pod/web-7c8d878794-8rtcj      Container image "splitly-web:332213f" already present on machine and can be accessed by the pod
+2m59s       Normal    Created                        pod/web-7c8d878794-8rtcj      Container created
+2m59s       Normal    SuccessfulCreate               replicaset/web-7c8d878794     Created pod: web-7c8d878794-8rtcj
+2m59s       Normal    TaintManagerEviction           pod/web-7c8d878794-8fpq6      Marking for deletion Pod splitly/web-7c8d878794-8fpq6
+2m59s       Normal    TaintManagerEviction           pod/api-55f46c694b-lnl9s      Marking for deletion Pod splitly/api-55f46c694b-lnl9s
+2m59s       Normal    Created                        pod/api-55f46c694b-fhr7s      Container created
+2m59s       Normal    TaintManagerEviction           pod/api-55f46c694b-hdlkd      Marking for deletion Pod splitly/api-55f46c694b-hdlkd
+2m59s       Normal    SuccessfulCreate               replicaset/api-55f46c694b     Created pod: api-55f46c694b-fhr7s
+2m59s       Normal    Scheduled                      pod/api-55f46c694b-7rmnq      Successfully assigned splitly/api-55f46c694b-7rmnq to splitly-worker2
+2m58s       Warning   Unhealthy                      pod/web-7c8d878794-8rtcj      Readiness probe failed: Get "http://10.244.2.14:8080/healthz": dial tcp 10.244.2.14:8080: connect: connection refused
+2m58s       Warning   Unhealthy                      pod/api-55f46c694b-7rmnq      Readiness probe failed: Get "http://10.244.2.13:5000/readyz": dial tcp 10.244.2.13:5000: connect: connection refused
+2m58s       Normal    Started                        pod/api-55f46c694b-7rmnq      Container started
+2m58s       Warning   Unhealthy                      pod/api-55f46c694b-fhr7s      Readiness probe failed: Get "http://10.244.2.15:5000/readyz": dial tcp 10.244.2.15:5000: connect: connection refused
+2m58s       Normal    Started                        pod/api-55f46c694b-fhr7s      Container started
+2m58s       Normal    Started                        pod/web-7c8d878794-8rtcj      Container started
+2m15s       Normal    SandboxChanged                 pod/mongo-2                   Pod sandbox changed, it will be killed and re-created.
+2m15s       Normal    Started                        pod/mongo-2                   Container started
+2m15s       Normal    Pulled                         pod/mongo-2                   Container image "mongo:7.0.50" already present on machine and can be accessed by the pod
+2m15s       Normal    Created                        pod/mongo-2                   Container created
+2m14s       Normal    TaintManagerEviction           pod/mongo-2                   Cancelling deletion of Pod splitly/mongo-2
+2m10s       Warning   Unhealthy                      pod/mongo-2                   Readiness probe failed:
+85s         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/api   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+85s         Warning   FailedGetResourceMetric        horizontalpodautoscaler/api   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)

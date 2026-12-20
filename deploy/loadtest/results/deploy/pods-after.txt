@@ -1,0 +1,10 @@
+NAME                   READY   STATUS    RESTARTS       AGE     IP            NODE              NOMINATED NODE   READINESS GATES
+api-55f46c694b-95kxd   1/1     Running   0              4m18s   10.244.2.9    splitly-worker2   <none>           <none>
+api-55f46c694b-fjzcr   1/1     Running   0              3m16s   10.244.2.11   splitly-worker2   <none>           <none>
+api-55f46c694b-fxj7s   1/1     Running   0              4m7s    10.244.3.7    splitly-worker3   <none>           <none>
+api-55f46c694b-lnl9s   1/1     Running   0              3m56s   10.244.1.8    splitly-worker    <none>           <none>
+mongo-0                1/1     Running   2 (119m ago)   24h     10.244.2.6    splitly-worker2   <none>           <none>
+mongo-1                1/1     Running   2 (119m ago)   24h     10.244.3.5    splitly-worker3   <none>           <none>
+mongo-2                1/1     Running   2 (119m ago)   24h     10.244.1.7    splitly-worker    <none>           <none>
+web-7c8d878794-9h6wc   1/1     Running   0              4m17s   10.244.3.6    splitly-worker3   <none>           <none>
+web-7c8d878794-tv2np   1/1     Running   0              4m18s   10.244.2.10   splitly-worker2   <none>           <none>

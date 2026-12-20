@@ -1,0 +1,10 @@
+CA certificate written to C:\Users\ab\AppData\Local\Temp\splitly-smoke\ca.crt
+PASS  HTTP redirects to HTTPS        301 -> https://splitly.localhost/
+PASS  Web (SPA route) over HTTPS     200
+PASS  API reads and writes MongoDB   200
+PASS  Sign up                        201 Account created successfully. You can sign in now.
+PASS  Log in                         200
+PASS  Create group                   201
+PASS  Create expense (transaction)   201 Expense created successfully.
+cleanup removed: users=1 groups=1 expenses=1
+

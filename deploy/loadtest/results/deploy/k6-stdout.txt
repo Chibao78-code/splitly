@@ -1,0 +1,16 @@
+﻿{
+  "profile": "steady",
+  "rate": 50,
+  "duration": "5m",
+  "requests": 15001,
+  "failed": 0,
+  "failed_rate": 0,
+  "dropped_iterations": 0,
+  "latency_ms": {
+    "med": 4.6,
+    "p95": 11.6,
+    "p99": 62.7,
+    "max": 118.9
+  },
+  "max_vus": 50
+}
